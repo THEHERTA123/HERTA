@@ -1,0 +1,205 @@
+% Compile twice with XeLaTeX. UTF-8. No external figures required.
+\documentclass[UTF8,11pt,fontset=fandol]{ctexart}
+\usepackage[a4paper,margin=23mm,headheight=16pt]{geometry}
+\usepackage{amsmath,amssymb,booktabs,longtable,array,xcolor,fancyhdr,fancyvrb,hyperref}
+\definecolor{ink}{HTML}{173653}\definecolor{accent}{HTML}{00776F}
+\hypersetup{colorlinks=true,urlcolor=accent,linkcolor=accent,pdftitle={无三角图：用最大匹配控制支配数}}
+\pagestyle{fancy}\fancyhf{}\fancyhead[L]{\small\color{ink}数学证明讲义\quad /\quad 03　图论}\fancyhead[R]{\small\color{accent}LEAN 4.37.1}\fancyfoot[C]{\small\thepage}
+\ctexset{section/format=\large\bfseries\color{ink},subsection/format=\normalsize\bfseries\color{accent}}
+\setcounter{secnumdepth}{0}\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}\setlength{\emergencystretch}{4em}\raggedbottom
+\newcommand{\tightlist}{\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\RecustomVerbatimEnvironment{verbatim}{Verbatim}{fontsize=\footnotesize,frame=leftline,rulecolor=\color{accent},xleftmargin=7pt}
+\renewcommand{\arraystretch}{1.16}
+\begin{document}
+{\color{accent}\bfseries 03　图论}\par
+{\color{ink}\LARGE\bfseries 无三角图：用最大匹配控制支配数}\par\medskip
+\href{https://mathoverflow.net/q/519804}{原题 MathOverflow 519804} 问：至少有三个顶点的有限连通无三角简单图，是否总有 \[
+\gamma(G)\le \nu(G)-\delta(G)+2?
+\] 答案是肯定的。Lean 证明的是等价形式 \(\gamma+\delta\le\nu+2\)，避免在自然数里做会截成零的减法。原帖的小图检验只是线索，不是本证明的依据。
+
+\hypertarget{ux4e09ux4e2aux6570ux4e0eux51e0ux4e2aux5c0fux4f8bux5b50}{%
+\subsection{三个数与几个小例子}\label{ux4e09ux4e2aux6570ux4e0eux51e0ux4e2aux5c0fux4f8bux5b50}}
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{最小度 \(\delta\)}：所有顶点中，邻居最少的那个有几个邻居。\(N(v)\) 不含 \(v\) 自己，\(N[v]\) 含 \(v\)。
+\item
+  \textbf{匹配数 \(\nu\)}：不共用端点的边，最多能选几条。不能直接再添一条，只叫``极大''，不见得``最大''：四点路径中只选中间一条边就是极大，但换成两端两条更大。
+\item
+  \textbf{支配数 \(\gamma\)}：至少选几个顶点，才能使每个点或被选中，或邻接某个选点。选点之间可以相邻。
+\item
+  \textbf{无三角}不等于无圈。\textbf{连通}等价于每个非空、非全体的顶点集合都有一条边通向外面。
+\end{itemize}
+
+\small\begin{longtable}[]{@{}lrrrl@{}}
+\toprule
+图 & \(\delta\) & \(\nu\) & \(\gamma\) & 手算 \\
+\midrule
+\endhead
+四叶星形图 & 1 & 1 & 1 & 所有边共享中心；中心支配全图 \\
+五圈 \(C_5\) & 2 & 2 & 2 & 单点盖三点；沿圈相隔两步的两点全盖 \\
+完全二分图 \(K_{3,3}\) & 3 & 3 & 2 & 两侧可一一配对；两侧各选一点，不能只选一点 \\
+\bottomrule
+\end{longtable}\normalsize
+
+后两例取等。若去掉无三角条件，五点完全图有 \(\delta=4,\nu=2,\gamma=1\)，右边成了 0，因此条件不是装饰。
+
+\hypertarget{ux4e24ux79cdux652fux914dux6784ux9020}{%
+\subsection{两种支配构造}\label{ux4e24ux79cdux652fux914dux6784ux9020}}
+
+\textbf{每条最大匹配边选一端。} 未配到的点之间没有边，否则直接添边。对每条匹配边 \(ab\)：若 \(a\) 邻接某个未配点就选 \(a\)，否则选 \(b\)。若选了 \(a\) 却漏掉一个邻 \(b\) 的未配点 \(x\)，则存在未配点 \(y\) 邻 \(a\)。若 \(x=y\)，其实已经覆盖；若不同，用 \(ya,xb\) 替换 \(ab\) 就增大匹配，矛盾。所以无孤点图有 \(\gamma\le\nu\)，最小度不超过 2 时已足够。这个构造也说明，任意内部无孤点的 \(s\) 点子图可以用至多 \(\lfloor s/2\rfloor\) 个点支配。源码中的 one\_per\_edge、half 对应这一步。
+
+\textbf{剩下的孤点可以两两合办。} 把两个共享原图邻居的目标点连成辅助图，取其最大匹配。每一对只选一个共同邻点；未配的 \(h\) 个目标各选自己。若一共有 \(i\) 个目标，总共至多选 \((i+h)/2\) 点。那 \(h\) 个未配目标的原图邻域两两不交，否则还能配一对。源码对应 pairCommon 和 flatCount。
+
+\hypertarget{ux4e3aux4ec0ux4e48ux4eceux4e00ux6761ux8fb9ux5f00ux59cb}{%
+\subsection{为什么从一条边开始？}\label{ux4e3aux4ec0ux4e48ux4eceux4e00ux6761ux8fb9ux5f00ux59cb}}
+
+设 \(d=\delta\ge2\)，先选边 \(uv\) 的两端。无三角保证 \(N(u)\cap N(v)=\varnothing\)，故 \[
+T=N(u)\cup N(v),\qquad |T|=2d+t,\quad t=\deg u+\deg v-2d\ge0.
+\] 这两个点已支配整个 \(T\)。对 \(R=V\setminus T\)，非孤点用半数界，孤点按共同邻点配对。最后未配对的 \(h\) 个孤点，其邻域全部在 \(T\setminus\{u,v\}\)，且两两不交；所以 \(hd+2\le2d+t\)。当 \(t=0\) 时 \(h\le1\)；当 \(t\ge1\) 时 \(h\le t\)，因为 \(h\ge t+1\) 会给 \((t-1)(d-1)+1>0\) 的矛盾。最后用点数至多 \[
+2+\left\lfloor\frac{n-2d-t+h}{2}\right\rfloor.
+\] 这就是 edgeReduction 和 sharpEdge。先覆盖 \(2d\) 个点、后面约每两个点用一个选点，解释了目标里的 \(-d+2\)。但若最大匹配漏很多点，不能把 \(\nu\) 换成 \(n/2\)，那时需要另一个构造。
+
+\hypertarget{ux5339ux914dux8986ux76d6ux5168ux90e8ux6216ux53eaux6f0fux4e00ux4e2aux70b9}{%
+\subsection{匹配覆盖全部或只漏一个点}\label{ux5339ux914dux8986ux76d6ux5168ux90e8ux6216ux53eaux6f0fux4e00ux4e2aux70b9}}
+
+若 \(n=2\nu\)，上式有 \(h-t\le1\)，而 \(n-2d\) 为偶数，向下取整就得到目标。这是 perfectCase。若 \(n=2\nu+1\)，可用的支配点预算为 \[
+B=\lfloor n/2\rfloor-d+2.
+\]
+
+\textbf{反例必须正则，且每条边都在五圈上。} 若有点度数大于 \(d\)，选一条以它为端点的边，则 \(t\ge1\)，上式已给出 \(B\)。在 \(d\) 正则图中，若边 \(uv\) 对应的剩余子图有孤点 \(w\)，其 \(d\) 个邻点不能全在 \(N(u)\)，因为其中有 \(v\)，而 \(w\) 不邻 \(v\)；也不能全在 \(N(v)\)。取 \(w\) 的两个邻点 \(a\in N(u), b\in N(v)\)，得到五圈 \(u-v-b-w-a-u\)。因此只要有一条边不在五圈上，该边剩余子图就没有孤点，可用半数界。奇阶正则图的 \(d\) 必为偶数；反例中 \(d\ge4\)。每个点至多有两个五圈邻点，否则三个圈邻点必有相邻两点，形成三角。双计数得到 \(5d\le2n\)。源码对应 regularEdgeNoFive、nearPerfectReduction。
+
+\textbf{先处理大范围。} 以概率 \(p\) 独立选每个点，再把所有未覆盖点补进去。某点漏掉当且仅当它和它的 \(d\) 个邻点都未选，概率 \((1-p)^{d+1}\)。所以有一个支配集不超过平均大小 \(n[p+(1-p)^{d+1}]\)。Lean 的 alteration 用有限加权计数证明，不靠随机采样。
+
+\small\begin{longtable}[]{@{}lrr@{}}
+\toprule
+范围 & \(p\) & 每点上界 \\
+\midrule
+\endhead
+\(d\ge64\) & \(1/16\) & \(1/10\) \\
+\(d=4,6\)，且 \(n\ge80d\) & \(1/4\) & \(39/80\) \\
+\(d\ge8\)，且 \(n\ge8d\) & \(1/4\) & \(3/8\) \\
+\bottomrule
+\end{longtable}\normalsize
+
+代入各行最小的 \(d\) 即可核上界；三行分别结合 \(5d\le2n\)、\(n\ge80d\)、\(n\ge8d\)，都不超过 \(n/2-d\) 的预算。
+
+\textbf{再处理有限参数，不是逐张搜图。} 还有 \(r\) 个未支配点，可从 \(y\) 个未选点中挑选。每个余点的闭邻域有 \(d+1\) 个可选点，故关联共 \(r(d+1)\) 次。某个未选点至少能覆盖 \(\lceil r(d+1)/y\rceil\) 个余点。所以可把上界更新为 \[
+r'=\left\lfloor\frac{r(y-d-1)}y\right\rfloor,\qquad y'=y-1.
+\] 还有实际余点时 \(y\ge d+1\)，更新对 \(r\) 单调，故在上界上迭代是安全的。分别从空集 \((y,r)=(n,n)\) 和一条边 \((n-2,n-2d)\) 开始，允许 \(B\) 和 \(B-2\) 步。greedyReal 保证每一步能在图上实现；tableOK 用内核检验 \(d=2i+4,0\le i<30\) 与 \(n=2j+1,0\le j<250\)，并筛入上段未处理的范围。两种起点均未奏效的只有八对： \[
+(11,4),(13,4),(15,6),(17,6),(19,6),(21,8),(23,8),(25,10).
+\]
+
+\textbf{五圈再排掉五对。} 设 \(z,s\) 分别是没有圈邻点、只有一个圈邻点的顶点数。其余各有两个，故 \(2z+s=2n-5d\)。单邻点指定了一个必选圈点。若 \(s\le2\)，至少三个圈点不是必选，其中必有相邻的一对，可删去这对，仅取三点。任何两个圈邻点都不能相邻，所以不会同时被删。若 \(3\le s\le4\)，取四点且不漏必选；若 \(s\ge5\)，取全圈。没有圈邻点的 \(z\) 个点，其闭邻域完全在圈外，可从 \(y=n-5\) 再贪心。下面按 \(z\) 递增列出全部可能：
+
+\small\begin{longtable}[]{@{}lrll@{}}
+\toprule
+\((n,d)\) & \(B\) & 可能的 \((z,s)\) & 圈外递推 \\
+\midrule
+\endhead
+\((15,6)\) & 3 & \((0,0)\) & 0 \\
+\((17,6)\) & 4 & \((0,4),(1,2),(2,0)\) & 0；\(1\to0\)；\(2\to0\) \\
+\((21,8)\) & 4 & \((0,2),(1,0)\) & 0；\(1\to0\) \\
+\((23,8)\) & 5 & \((0,6),(1,4),(2,2),(3,0)\) & 0；\(1\to0\)；\(2\to1\to0\)；\(3\to1\to0\) \\
+\((25,10)\) & 4 & \((0,0)\) & 0 \\
+\bottomrule
+\end{longtable}\normalsize
+
+圈内选点数加上表中步骤数不超过 \(B\)。源码对应 c5Cover、fiveChecks、threeNearPerfect。
+
+\textbf{最后三对。} - \((11,4)\)，预算 3。\(2z+s=2\)。\(z=0\) 时三圈点直接够。否则唯一没有圈邻点的 \(p\)，其五点闭邻域与五圈不交，合起来正好十点。唯一余点 \(y\) 有圈邻点 \(i\)。选 \(p,i\)，再选沿圈从 \(i\) 走两步的点：\(p\) 盖五点，\(i\) 盖 \(y\)，两个圈点盖全圈。 - \((13,4)\) 与 \((19,6)\)，预算分别为 4 和 5。若存在两个不交闭邻域，先选其中心，余点上界分别为 \(3\to1\to0\) 和 \(5\to2\to1\to0\)。若不存在，任意两个余点可以用其闭邻域的公共点同时支配。先选一条边，两案再分别贪心到 \(5\to2\) 和 \(7\to4\to2\)，最后只加一点。因此预算均满足。
+
+最后三案由 c5CoverWitness、greedyPair 和 apartOrEdgeFinish 等构造并入 nearPerfectAll。至此，匹配覆盖全部或只漏一点的所有阶数都处理完。
+
+\hypertarget{ux6700ux5927ux5339ux914dux81f3ux5c11ux6f0fux4e24ux70b9ux4eceux6362ux8fb9ux63a8ux51faux5206ux9694ux96c6}{%
+\subsection{最大匹配至少漏两点：从换边推出分隔集}\label{ux6700ux5927ux5339ux914dux81f3ux5c11ux6f0fux4e24ux70b9ux4eceux6362ux8fb9ux63a8ux51faux5206ux9694ux96c6}}
+
+记 \(m=\nu(G)\)，此时 \(n\ge2m+2\)。在所有满足下列条件的顶点集 \(F\) 中，选一个最大的（按点数）： \[
+|F|+\text{删去 $F$ 后任意匹配的边数}\le m.
+\] 空集符合，故可选。设 \(H=G-F,\ r=m-|F|\)。\(H\) 的匹配至多有 \(r\) 条边。\textbf{而且对 \(H\) 中每个 \(t\)，都有一个 \(r\) 边匹配漏掉 \(t\)。} 否则删去 \(t\) 后，匹配至多有 \(r-1\) 条边，\(F\cup\{t\}\) 也符合，会违反 \(F\) 最大。因为 \(|F|\le m<n\)，总有点留在 \(H\)。所以这一步也推出了 \(H\) 的最大匹配恰有 \(r\) 条边，而不是事先假设它。源码对应 away、enlargedBound、exposeResidual。
+
+\hypertarget{ux6362ux4e00ux6761ux8fb9ux5c31ux80fdux63a7ux5236ux6f0fux6389ux8c01}{%
+\subsection{换一条边，就能控制漏掉谁}\label{ux6362ux4e00ux6761ux8fb9ux5c31ux80fdux63a7ux5236ux6f0fux6389ux8c01}}
+
+在任意有限简单图中，固定最大匹配 \(M_0\)。若 \(t\) 可被某个最大匹配漏掉，在所有漏 \(t\) 的最大匹配中，选与 \(M_0\) 公共边最多的 \(N_0\)。\textbf{除 \(t\) 外，\(M_0\) 配到的每个点也被 \(N_0\) 配到了。}
+
+证明：若有例外 \(x\ne t\)，设 \(xy\in M_0\)。若 \(y\) 也未被 \(N_0\) 配到，则能直接添 \(xy\)，违反最大性。故 \(N_0\) 有边 \(yz\)。这条边不在 \(M_0\) 中，因为 \(M_0\) 在 \(y\) 已有边 \(xy\)。把 \(N_0\) 的 \(yz\) 换成 \(xy\)，大小不变，仍漏 \(t\)，却多出一条公共边，矛盾。
+
+特别地，若 \(M_0\) 同时漏 \(a,b\)，新的 \(N_0\) 不可能把两者都配上：两者覆盖点数相同，从 \(M_0\) 已配到的点中却至多腾出 \(t\) 一个位置。所以新匹配同时漏 \(t\) 和 \(a,b\) 中至少一个。这是 aligned 与 twoMissExchange。
+
+\hypertarget{ux628aux65e0ux6cd5ux540cux65f6ux6f0fux6389ux7684ux70b9ux5f52ux6210ux4e00ux7c7b}{%
+\subsection{把``无法同时漏掉''的点归成一类}\label{ux628aux65e0ux6cd5ux540cux65f6ux6f0fux6389ux7684ux70b9ux5f52ux6210ux4e00ux7c7b}}
+
+回到 \(H\)。定义 \(x\sim y\)：当 \(x=y\)，或没有任何 \(r\) 边匹配能同时漏掉 \(x,y\)。自反与对称直接成立。传递性用刚才的交换：若三个点不同，\(x\sim y\)、\(y\sim z\)，却有匹配同时漏掉 \(x,z\)，因为 \(y\) 可被漏掉，交换就能找出同时漏掉 \(y\) 和 \(x,z\) 之一的匹配，矛盾。
+
+\(H\) 的每条边都在同一类内部，否则能取一个同时漏掉两端的最大匹配，再把该边添进去。固定一个 \(r\) 边匹配，每个类至多漏一个点；而被配到的点在类内配对。因此每个类 \(K\) 至少贡献 \(\lfloor|K|/2\rfloor\) 条内部匹配边。
+
+若 \(F=\varnothing\)，原图连通，且每条边的端点同类，故全图同类；但最大匹配至少漏两点，两者不能同类，矛盾。所以 \(F\ne\varnothing\)。把 \(H\) 的非孤点按类分成 \(K_1,K_2,\ldots\)。每块内部无孤点，跨块无边；块不必恰好是连通分量。其他点都是 \(H\) 的孤点。由内部匹配边的计数， \[
+|F|+\sum_i\lfloor|K_i|/2\rfloor\le |F|+r=m.
+\] decompClasses 和 barrierExists 直接从最大匹配推出这个预算，不把外部 Tutte--Berge 公式或分隔证书当假设。
+
+\hypertarget{ux7528ux8fd9ux7b14ux9884ux7b97ux6784ux9020ux652fux914dux96c6}{%
+\subsection{用这笔预算构造支配集}\label{ux7528ux8fd9ux7b14ux9884ux7b97ux6784ux9020ux652fux914dux96c6}}
+
+每块可用 \(\lfloor|K_i|/2\rfloor\) 点内部支配。若再全选 \(F\)，花费至多 \(m\)；现在必须再省 \(d-2\) 点。
+
+\textbf{若 \(H\) 有孤点 \(w\)}，其原图邻点都在 \(F\)。删去 \(F\) 中 \(w\) 的 \(d-1\) 个邻点，加入 \(w\)。删掉的点被 \(w\) 覆盖；其他孤点各有至少 \(d\) 个 \(F\) 中的邻点，仍留一个。各块的支配集不动，正好省下 \(d-2\) 点。这是 singletonBarrierBudget。
+
+\textbf{若 \(H\) 无孤点}，取一条从 \(F\) 到某块 \(K\) 的边，把在 \(K\) 的端点叫 \(u\)，再取 \(u\) 在块内的邻点 \(v\)。选 \(u,v\)，令 \(T=N(u)\cup N(v)\)，\(|T|=2d+t\)，\(s=|T\cap F|\ge1\)。\(T\subseteq F\cup K\) 且已被支配；\(F\) 只保留 \(F\setminus T\)。在 \(R=K\setminus T\)，非孤点用半数界，已被 \(F\setminus T\) 支配的孤点跳过，其余按共同邻点配对。最后 \(h\) 个未配余点的邻域互不相交，均在 \(T\setminus\{u,v\}\)，所以 \(hd+2\le2d+t\)，从 \(s\ge1\) 得 \(h\le t+s\)。
+
+因此支配 \(F\cup K\) 所用点数至多 \[
+\begin{aligned}
+|F|-s+2+\left\lfloor\frac{|K|-2d-t+s+h}{2}\right\rfloor
+&=|F|-d+2+\left\lfloor\frac{|K|-t-s+h}{2}\right\rfloor\\
+&\le |F|+\left\lfloor\frac{|K|}{2}\right\rfloor-d+2 .
+\end{aligned}
+\] 加回其他块的支配集，利用预算得到 \(|D|\le m-d+2\)。这就是 incidentBarrierBlock 和 tightSeparatorSuffices。与近完美匹配情形合起来，覆盖了所有阶数。
+
+\hypertarget{lean-ux5bf9ux7167ux4e0eux590dux9a8c}{%
+\subsection{Lean 对照与复验}\label{lean-ux5bf9ux7167ux4e0eux590dux9a8c}}
+
+上文给出了数学推导；有限参数表按所写递推复算，正文没有逐行展开所有候选参数或 Lean 的列表操作。源码还保留二分图捷径 bipartite\_cover、shrinkCover、bipartite\_main，但一般结论不以二分为前提。allOrderReduction 拼接各情形；mo519804 给支配集与匹配的见证，mo519804\_extrema 同时证明支配集最小、匹配最大。输入的 \(d\) 只须是所有点度数的下界，取实际 \(\delta(G)\) 即是原题。
+
+本轮只读确认整理版与 R6 原冻结源码均为 2,514 行、114,014 字节，SHA-256 相同。复验命令：
+
+\begin{verbatim}
+$lean = 'D:\数学证明\lean-4.37.1-windows\bin\lean.exe'
+$src  = 'D:\数学证明\open-problems\r6\graph\MO519804Final.lean'
+& $lean --version
+(Get-FileHash -Algorithm SHA256 -LiteralPath $src).Hash.ToLowerInvariant()
+& $lean $src
+$LASTEXITCODE
+\end{verbatim}
+
+R6 在 Windows Lean 4.37.1 对此哈希的源码实编两次，均退出 0、无警告，23 条 \texttt{\#print\ axioms} 只列 \texttt{{[}propext,\ Classical.choice,\ Quot.sound{]}}。本机复验日志保存在源码同目录的 Final.log。此处不主张首发。
+
+\textbf{证明的两把钥匙}：无三角使边的两个开邻域不重叠；最大匹配的换边把漏点变成分块预算。前者帮我们少选支配点，后者保证比较的是真正的匹配数。
+
+\textbf{附：八对参数的复算脚本。} 这是讲义中整数递推的可执行版本，不替代 Lean 内核检查。原 R6 Astra 本轮在内存中实际复算，得到所列的八对，未新建或修改本机文件。
+
+\begin{verbatim}
+def advance(d, k, y, r):
+    for _ in range(k):
+        if r == 0:
+            return 0
+        r = r * max(0, y - d - 1) // y if y else 0
+        y -= 1
+    return r
+
+left = []
+for d in range(4, 64, 2):
+    for n in range(1, 500, 2):
+        if 2*n < 5*d or n >= (80 if d <= 6 else 8)*d:
+            continue
+        B = n//2 - d + 2
+        if advance(d, B-2, n-2, n-2*d) and advance(d, B, n, n):
+            left.append((n, d))
+print(left)
+\end{verbatim}
+
+\begin{verbatim}
+[(11, 4), (13, 4), (15, 6), (17, 6), (19, 6), (21, 8), (23, 8), (25, 10)]
+\end{verbatim}
+
+\end{document}
