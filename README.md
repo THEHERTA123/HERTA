@@ -5,7 +5,9 @@ This repository collects formalized mathematical results, lecture notes, verific
 ## Branches
 
 - `main` is the clean aggregate collection.
-- Problem-named branches provide focused entry points. See [`docs/BRANCHING.md`](docs/BRANCHING.md).
+- Bilingual problem-named branches provide focused entry points. See [`docs/BRANCHING.md`](docs/BRANCHING.md).
+
+The problem branches use the format `中文题名-english-name` so they are searchable in both languages.
 
 ## Contents
 

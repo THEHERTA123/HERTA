@@ -5,8 +5,8 @@
 ## 分支
 
 - `main`：整理后的完整成果汇总分支。
-- 按问题命名的分支：`a193574-divisor-sum`、`friedman-nine-grid`、`wang-jahanbani-49-tree`、`hex-grid-12456`、`sun-conjecture-2`、`triangle-free-domination`。
-- 每个问题分支都指向同一份整理后的完整成果，打开某个问题分支时仍能看到对应源文件、日志、题目清单和 PDF。
+- 中英文双语问题分支：`A193574第4问-最小非整除因子与约数和-a193574-divisor-sum`、`Friedman九格和积形-最小行和546与列积65520-friedman-nine-grid`、`Wang-Jahanbani猜想1-49点树-wang-jahanbani-49-tree`、`六角格12456-hex-grid-12456`、`孙猜想2-sun-conjecture-2`、`无三角图支配数不等式-triangle-free-domination`。
+- 每个问题分支都指向同一份整理后的完整成果，打开某个问题分支时仍能看到对应源文件、日志、题目清单和 PDF。分支名同时保留中文题名和英文标识，便于中英文检索。
 - 详细约定见 [`docs/BRANCHING.md`](docs/BRANCHING.md)。
 
 ## 成果目录
