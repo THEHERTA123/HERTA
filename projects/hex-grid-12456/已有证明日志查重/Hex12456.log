@@ -1,0 +1,1 @@
+'Hex12456.friedman_polyhex_12456' depends on axioms: [propext, Classical.choice, Quot.sound]

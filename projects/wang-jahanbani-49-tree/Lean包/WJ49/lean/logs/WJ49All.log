@@ -1,0 +1,2 @@
+'WJ.paper49' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WJ.witnessBeatsEveryCandidate' depends on axioms: [propext, Classical.choice, Quot.sound]

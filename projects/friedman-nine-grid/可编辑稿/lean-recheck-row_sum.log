@@ -1,0 +1,2 @@
+'Friedman201810.firstUnknownNine' depends on axioms: [propext, Classical.choice]
+'Fmin.optimumSum' depends on axioms: [propext, Classical.choice, Quot.sound]

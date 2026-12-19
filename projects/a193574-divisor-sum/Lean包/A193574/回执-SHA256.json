@@ -1,0 +1,62 @@
+[
+  {
+    "path": "D:\\codex\\scratch\\数学证明-TD974B0-R4\\A1\\A193574-editable.zip",
+    "bytes": 146907,
+    "sha256": "0bf94d4cab51d37f82006d6a8783eb3c6984c131d323223f0b1b24a02dfafeba"
+  },
+  {
+    "path": "D:\\codex\\scratch\\数学证明-TD974B0-R4\\A1\\A193574-Hoft-HTML.pdf",
+    "bytes": 173134,
+    "sha256": "94461b615d180110d9f53bee279ff6c35b57e4f64928a6a6829e1d2339489f4a"
+  },
+  {
+    "path": "D:\\codex\\scratch\\数学证明-TD974B0-R4\\A1\\A193574-Hoft.html",
+    "bytes": 8284,
+    "sha256": "793fad8903ccd7b58879f025d6ab9a59be5290eca7d1d06f70a9c38767812541"
+  },
+  {
+    "path": "D:\\codex\\scratch\\数学证明-TD974B0-R4\\A1\\build_hoft.py",
+    "bytes": 2193,
+    "sha256": "b2e43992e4d224a15b37c88ab25fb381d6e18fda51bdce0eaf1610a1e5e8a6c1"
+  },
+  {
+    "path": "D:\\codex\\scratch\\数学证明-TD974B0-R4\\A1\\A193574-independent.zip",
+    "bytes": 6755,
+    "sha256": "9c834f7136fb9ee66a541f9a67761c270c10bcb81a9ae4175beadb9b72dbf74e"
+  },
+  {
+    "path": "D:\\codex\\scratch\\数学证明-TD974B0-R4\\A1\\Hoft.lean",
+    "bytes": 5047,
+    "sha256": "02ce96363725610c9e96bb98887f0fcd3ca34e92e090ae9fe301566b411db38d"
+  },
+  {
+    "path": "D:\\codex\\scratch\\数学证明-TD974B0-R4\\A1\\IdentityAudit.lean",
+    "bytes": 1316,
+    "sha256": "632dab6819891e6e2262e1c23757e1ace834bb64925d05a219d2e42e962f5de1"
+  },
+  {
+    "path": "D:\\codex\\scratch\\数学证明-TD974B0-R4\\A1\\check.sh",
+    "bytes": 830,
+    "sha256": "ca08bd9b2820718bc230b70a0a40258ee3cf8329eb0f66ac62f66185381f7db8"
+  },
+  {
+    "path": "D:\\codex\\scratch\\数学证明-TD974B0-R4\\A1\\build.log",
+    "bytes": 1422,
+    "sha256": "34281588bc103844bc204d4474d913ad17986db98761b5d738eb0f6f93e86e49"
+  },
+  {
+    "path": "D:\\codex\\scratch\\数学证明-TD974B0-R4\\A1\\复验报告.md",
+    "bytes": 3728,
+    "sha256": "832b7b4e713fa268fad0714f9ab311a9a5402586fa06308a9aff27fa327a929d"
+  },
+  {
+    "path": "D:\\codex\\scratch\\数学证明-TD974B0-R4\\A1\\lean-toolchain",
+    "bytes": 25,
+    "sha256": "8fb7c58358b1b6d48fcc33c9b1346e0b3e1e0fca517e1e3c0f8d36860b75c205"
+  },
+  {
+    "path": "D:\\codex\\scratch\\数学证明-TD974B0-R4\\A1\\lakefile.toml",
+    "bytes": 189,
+    "sha256": "739bf16ded86e2399cc287b5119884b04765b5cc016c32fc49172489f7340fbf"
+  }
+]

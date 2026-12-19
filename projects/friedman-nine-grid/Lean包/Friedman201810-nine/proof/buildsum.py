@@ -1,0 +1,87 @@
+from pathlib import Path
+import sys, os, subprocess, json, base64, zlib
+src=json.loads(zlib.decompress(base64.b64decode("""
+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
+==
+""")))
+out=Path(sys.argv[1]); out.mkdir(parents=True,exist_ok=False)
+lean=os.path.abspath(sys.argv[2]) if len(sys.argv)>2 else 'lean'
+os.chdir(out);os.environ['LEAN_PATH']='.'
+def emit(n,s):
+    Path(n+'.lean').write_text(s,encoding='utf-8')
+    subprocess.run([lean,'-j1','-s','65536','-o',n+'.olean',n+'.lean'],check=True)
+H='\nnamespace Fmin\nopen Friedman201810\nset_option maxRecDepth 100000\nset_option maxHeartbeats 0\n'
+def fin(label,fun,z,N):
+    r='(fun i => Fin.elim0 i)'
+    for j in reversed(range(N)):r=f'(Fin.cases {z}{j} '+r+')'
+    return f'theorem {label} : ∀ n : Fin {N}, {fun} n.val = false := '+r+'\n'
+emit('MinCore',src['core'])
+names=[]
+for b in range(0,546,16):
+    name='B'+str(b);names.append(name)
+    eq='\n'.join(f'theorem s{i} : scan {i} = false := by decide +kernel' for i in range(b,min(b+16,546)))
+    emit(name,'import MinCore'+H+eq+'\nend Fmin\n')
+emit('CheckSum','\n'.join('import '+m for m in names)+H+fin('small','scan','s',546)+src['endS'])
+

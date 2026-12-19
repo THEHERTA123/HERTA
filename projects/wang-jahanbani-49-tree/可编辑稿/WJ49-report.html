@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<title>49 点树反驳平衡蜘蛛猜想</title>
+<link rel="stylesheet" href="report.css">
+<main>
+<section class="page" id="p1" data-label="原题与见证">
+<div class="eyebrow">图论　／　研究报告 01</div>
+<h1>49 点树反驳<br>平衡蜘蛛猜想</h1>
+<p class="deck">Wen-li Wang 与 Akbar Jahanbani · 猜想 1 · 无符号拉普拉斯谱半径与度比 Sombor 指数</p>
+<div class="call"><p><strong>结论。</strong>存在一棵 49 点树 <var>T</var>，它的原题比值严格大于 0.1009；所有 49 点平衡蜘蛛及同阶路径的比值都严格小于 0.1009。完整严格比较已通过 Lean 内核复编。<strong>本文不声称 49 是最小反例阶数。</strong></p></div>
+<h2>01　原题比较的是什么？</h2>
+<p>对无自环、无重边的无向图 <var>G</var>，令 <var>A</var> 为邻接矩阵，<var>D</var> 为对角度数矩阵，<var>Q = D + A</var>，令 <var>q(G)</var> 为 <var>Q</var> 的谱半径。令正度数 <var>d,e</var> 的边权为下式；<var>DRSO(G)</var> 把每条<strong>无向</strong>边只加一次。比较的量是 <var>R(G) = q(G)/DRSO(G)</var>。</p>
+<div class="eq">w(d,e) = √((d/e)² + (e/d)²) = √(d⁴ + e⁴)/(de).</div>
+<p><a href="https://match.pmf.kg.ac.rs/electronic_versions/Match98/n1/match98n1_379-396.pdf#page=17">原论文 §6 猜想 1（第 394–395 页）</a>称：每个阶数下，路径和各中心度的平衡蜘蛛之中至少有一个使 <var>R</var> 最大；当 <var>n ≥ 7</var> 时，猜想进一步指定平衡蜘蛛为极值形状。蜘蛛是由若干条路径共用一个端点形成的树；平衡是指各臂边数相差至多 1。</p>
+<h2>02　只换一条边</h2>
+<p>用 0 至 48 编号。先把 0 连到 1 至 11；再对 <var>1 ≤ i ≤ 37</var> 加边 <var>{i,i+11}</var>。各臂按编号模 11 分开：四条长 5、七条长 4。删除 <var>{34,45}</var>，加入 <var>{1,45}</var>。45 原是叶子；换挂以后它仍接回原连通主体，不可能新添回路，故还是树。度数 1、2、3、11 分别出现 12、35、1、1 次。</p>
+<p class="subtle">图 1　见证的全部 49 个编号。重接后的边用琥珀色画出；虚线是删去的原边。</p>
+<div class="graphslot"><table><tr><td style="height:179pt;">&nbsp;</td></tr></table></div>
+</section>
+
+<section class="page" id="p2" data-label="上下界与整数证书">
+<div class="eyebrow">图论　／　研究报告 02</div>
+<h2>03　如何把谱问题变为整数验证</h2>
+<p>令 <var>Q</var> 作用在向量 <var>x</var> 上：<var>(Qx)<sub>i</sub> = d<sub>i</sub>x<sub>i</sub> + Σ<sub>j∼i</sub>x<sub>j</sub></var>。矩阵实对称，且 <var>xᵀQx = Σ<sub>ij∈E</sub>(x<sub>i</sub>+x<sub>j</sub>)² ≥ 0</var>；故特征值都非负，谱半径是最大特征值。下文只需要两条不等式。</p>
+<h3>对见证取下界：一个 Rayleigh 商就够</h3>
+<p>把任一非零 <var>x</var> 展开在单位特征向量基底中，<var>xᵀQx/(xᵀx)</var> 是各特征值的加权平均，故不超过 <var>q</var>。计算只需 <var>M = Σ x<sub>i</sub>²</var> 与 <var>E = Σ x<sub>i</sub>(Qx)<sub>i</sub></var>。这里 <var>E</var> 表示能量数值，不是边集。</p>
+<h3>对每个候选取上界：正向量的逐项检验</h3>
+<p>对任意严格正向量 <var>x</var>，有 <var>q ≤ max<sub>i</sub>(Qx)<sub>i</sub>/x<sub>i</sub></var>。取 <var>q</var> 的一个实特征向量 <var>y</var>，在 <var>|y<sub>i</sub>|/x<sub>i</sub></var> 最大处取 <var>i</var>，该最大值 <var>m &gt; 0</var>。因 <var>Q</var> 各项非负，<var>q|y<sub>i</sub>| = |(Qy)<sub>i</sub>| ≤ m(Qx)<sub>i</sub></var>，约去 <var>m x<sub>i</sub></var> 即得。无需假设 <var>y</var> 同号；Lean 也处理任意符号。</p>
+<h3>不近似平方根：放大、取整、平方检查</h3>
+<p>取 <var>s=100,000</var>，令 <var>ℓ(d,e) = ⌊√(s²(d⁴+e⁴))/(de)⌋</var>。直接验 <var>(ℓde)² ≤ s²(d⁴+e⁴) &lt; ((ℓ+1)de)²</var>，得到 <var>ℓ/s ≤ w(d,e) ≤ (ℓ+1)/s</var>。例如 <var>d=e=2</var> 时 <var>ℓ=141,421</var>，因为 <var>141421² ≤ 2·100000² &lt; 141422²</var>。</p>
+<p>设 <var>H<sub>L</sub></var> 与 <var>H<sub>U</sub></var> 分别为所有邻接表中的 <var>ℓ</var> 与 <var>ℓ+1</var> 之和，故对无向边各计两次，<var>H<sub>L</sub>/(2s) ≤ DRSO ≤ H<sub>U</sub>/(2s)</var>。对每棵树分别取 <var>x = Q⁷1</var>，其中 <var>1</var> 是全一向量。它用来产生证书，不被当作特征向量。令 <var>a=1009,b=10000</var>。足够检查：</p>
+<table class="grid">
+<tr><th>对象</th><th>逐项或总量证书</th><th>严格结论</th></tr>
+<tr><td>每个标准候选</td><td>对每个 i：2bs (Qx)<sub>i</sub> &lt; a H<sub>L</sub> x<sub>i</sub></td><td>R &lt; a/b</td></tr>
+<tr><td>重接后的 T</td><td>a H<sub>U</sub> M &lt; 2bs E</td><td>a/b &lt; R(T)</td></tr>
+</table>
+<p>这些是可核查的整数不等式。上界使用分母的<strong>下</strong>界，下界使用分母的<strong>上</strong>界，且分母为正。附带的 Python 程序可从 49 点边集开始重算；Lean 另用内核证书自行验算，不采信 Python 的通过标记。</p>
+<div class="call"><p>复算示例：见证的 <var>H<sub>U</sub>=23,997,058</var>；精确整数差 <var>2bsE−aH<sub>U</sub>M = 59,020,219,299,349,204,903,488</var>，严格为正。最贴近分界的候选上界出现在 <var>k=11</var>，约 0.10085366；见证的下界约 0.10093723。小数仅帮助阅读。</p></div>
+</section>
+
+<section class="page" id="p3" data-label="完备性与形式化">
+<div class="eyebrow">图论　／　研究报告 03</div>
+<h2>04　为什么没有漏掉任何平衡蜘蛛？</h2>
+<p>中心度 <var>k</var> 介于 3 与 48，每条臂非空，全部臂长之和是 48。也把路径看成从中点分出的两条长 24 的臂，此时 <var>k=2</var>。写 <var>48 = kq + r</var>，<var>0 ≤ r &lt; k</var>。臂长极差至多 1，设其最短长 <var>m</var>；若有 <var>r′</var> 条较长臂，和就是 <var>km + r′</var>，且 <var>0 ≤ r′ &lt; k</var>。整数除法的唯一性给 <var>m=q,r′=r</var>。所以固定 <var>k</var> 的臂长多重集唯一。</p>
+<p>标准编号以 0 为中心，把第 <var>i</var> 臂（<var>1 ≤ i ≤ k</var>）依次标为 <var>i,i+k,i+2k,…</var>，至 48 截止。48 个非中心编号按余数分臂，分布恰为 <var>r</var> 条长 <var>q+1</var>、其余长 <var>q</var>。对任意真实臂排列，先把等长臂配对，再保留到中心的距离，便得到逐点保且反映邻接的双射。故 47 个代表是 <strong>46 种真正的蜘蛛与 1 种路径</strong>，不是假定任意标号本来就长这样。</p>
+<p>重标只会交换 <var>Q</var> 的行列（同一个置换），可将特征向量按同一置换改名，因此特征值不变。它也一一对应全部无向边及其两端度数，故 <var>DRSO</var> 不变。于是对任意标号的同阶平衡蜘蛛都成立。原题的上界是这些候选的最大值，候选数有限且全部严格小于同一阈值，见证比值严格更大。</p>
+<h2>05　Lean 在哪一步核查？</h2>
+<table class="grid theorem">
+<tr><th>层</th><th>定理或模块</th><th>内核所验事实</th></tr>
+<tr><td>整数的真假</td><td><code>WJ.refutation</code></td><td>候选 47 套正向量与权界；见证另走 Rayleigh 下界。</td></tr>
+<tr><td>实数意义</td><td><code>WJ.eigenUpper</code><br><code>WJ.edgeVal_eq</code><br><code>WJ.radius_isGreatest</code></td><td>逐项上界对真实特征值成立；根式与原题一致；最大实特征值是实特征值绝对值的最大者。由实对称矩阵谱全实得谱半径解释。</td></tr>
+<tr><td>严格分界</td><td><code>WJ.strict49</code></td><td>对每个标准编号的实际实数比值，两边严格跨过 1009/10000。</td></tr>
+<tr><td>原生树见证</td><td><code>WJ.nativeWitness_isTree</code></td><td>在 Mathlib <code>SimpleGraph.IsTree</code> 中验证连通、度数和 96 和树判据。</td></tr>
+<tr><td>覆盖全部标号</td><td><code>WJ.balancedArms_complete</code><br><code>WJ.IsRelabel.ratio_eq</code></td><td>用实际的中心与臂给出保邻接的双射，此双射不改变实数比值。</td></tr>
+<tr><td>终端结论</td><td><code>WJ.paper49</code><br><code>WJ.witnessBeatsEveryCandidate</code></td><td>见证是一棵原生 49 点树；对每个由真实平衡臂构成的候选，见证严格胜出。</td></tr>
+</table>
+<p class="subtle">读原生图时，邻接表从 <code>G.Adj</code> 自动生成，不是另加所需的谱界、正确标号或同构证书。独立复编的主入口是 <code>WJ49All.lean</code>。<code>WJ.path49_anyLabelling</code> 另外把 Mathlib 标准路径及其任意重标号纳入严格比较。</p>
+</section>
+
+<section class="page" id="p4" data-label="纸笔反例、记录与边界">
+<div class="eyebrow">图论　／　研究报告 04</div>
+<h2>06　独立纸笔反例：391 点</h2>
+<p>这个更大的例子解释为什么失效不只是阈值搜索的偶然。取一个根，接 30 个中心；每个中心再接三条各长四边的链。顶点数为 <var>1 + 30(1+3·4)=391</var>。根度 30，中心度 4，链的内部度 2、末端度 1。由于每条链只在中心相接，整体是树。</p>
+<table class="grid">
+<tr><th>边端点度数</th><th>(30,4)</th><th>(4,2)</th><th>(2,2)</th><th>(2,1)</th></tr>
+<tr><td>出现次数</td><td>30</td><td>90</td><td>180</td><td>90</td></tr>
+<tr><td>单边权严格上界</td><td>7.6</td><td>2.1</td><td>1.42</td><td>2.1</td></tr>
+</table>
+<p>四个上界分别直接平方验证。表中次数共 390；权重总和严格小于 <var>30·7.6 + 180·2.1 + 180·1.42 = 861.6 &lt; 870</var>。根处的单位向量给 Rayleigh 商 30，所以这棵树的比值严格大于 <var>30/870 = 1/29</var>。</p>
+<p>反之，取任意同阶蜘蛛（含路径作为两臂），中心度为 <var>k≥2</var>。它有 <var>k</var> 条中心边，邻点度至多 2，故这些边的权重至少 <var>k/2</var>；其余每边至少 <var>√2 &gt; 7/5</var>。因此 <var>DRSO ≥ k²/2+(390−k)·7/5</var>。</p>
+<p>令 <var>B</var> 为非定向点边关联矩阵：若点是该边端点则对应元素为 1，否则 0。于是 <var>BBᵀ = Q</var>。非零特征值在 <var>BBᵀ</var>、<var>BᵀB</var> 间相同：对非零特征值的特征向量，分别乘 <var>Bᵀ</var> 或 <var>B</var> 即得到另一矩阵的非零特征向量。矩阵 <var>BᵀB</var> 非负；对应边 <var>uv</var> 的行和为 <var>d<sub>u</sub>+d<sub>v</sub>≤k+2</var>。对全一向量用第 03 节的正向量上界，得 <var>q≤k+2</var>。最后配方：</p>
+<div class="eq">k²/2 + (390−k)·7/5 − 29(k+2) = (k−152/5)²/2 + 648/25 &gt; 0.</div>
+<p>故任意同阶蜘蛛比值小于 <var>1/29</var>。这是完整纸笔论证；<strong>没有声称 391 点版本也通过端到端 Lean</strong>。</p>
+<h2>07　已有记录，不推断首创</h2>
+<p>第 1 轮报告了 391 点纸笔反例及 49 点整数证书；整数检查当时没有连接到实谱定理。第 2 轮把 49 点证书接到真实平方根、谱半径与 47 个标准代表。第 3 轮由非作者从源码独立重编，并补足原生树性质、真实臂系分类和任意重标号的比值不变性。</p>
+<p class="subtle">查重至 2026-12-18 UTC：查了原 DOI、两个作者与 “balanced spider”“signless Laplacian”“counterexample”“49”“391”的组合，并检索相关预印本／公开代码索引。未查到同题先解或作者勘误；未索引、未公开及不同语言的等效表述可能遗漏。不宣称文献首创，也不求 49 点的真正最优值或更小反例。</p>
+</section>
+
+<section class="page" id="p5" data-label="复编与溯源">
+<div class="eyebrow">图论　／　研究报告 05</div>
+<h2>08　复编指南</h2>
+<p>证明包内的 <code>lean/</code> 保留第 2 轮原始三件、补桥源码、47 个逐臂编译单元，以及第 3 轮独立复编日志（58 个 Lean 模块均退出 0）。原始三件哈希在源码包内列出。复现需 Lean <strong>4.37.1</strong>，提交 <code>6be762c4573d467cf3159beda61a8e74cc269a36</code>，以及 Mathlib <strong>v4.37.1</strong> 的固定依赖。</p>
+<p>在已安装匹配工具链的 Mathlib 项目根目录，下列 Bash 命令会用新临时目录编译全部依赖，并运行独立精确整数复算。把 <code>PKG</code> 改为解包目录的绝对路径。</p>
+<pre>PKG=/absolute/path/to/WJ49
+lake exe cache get Mathlib.Analysis.Real.Sqrt \
+  Mathlib.Analysis.Matrix.Hermitian \
+  Mathlib.Analysis.InnerProductSpace.Rayleigh \
+  Mathlib.Combinatorics.SimpleGraph.Acyclic \
+  Mathlib.Combinatorics.SimpleGraph.Hasse
+(cd "$PKG/lean" &amp;&amp; sha256sum -c SHA256SUMS)
+lake env bash "$PKG/lean/rebuild.sh"
+python3 "$PKG/verify49.py"</pre>
+<p>独立复编在 Linux x86-64 上从空的模块目录开始，未沿用第 2 轮作者生成的 <code>.olean</code>。终端模块退出 0，三个终端定理的公理检查报告：</p>
+<pre>WJ.paper49
+  [propext, Classical.choice, Quot.sound]
+WJ.witnessBeatsEveryCandidate
+  [propext, Classical.choice, Quot.sound]
+WJ.path49_anyLabelling
+  [propext, Classical.choice, Quot.sound]</pre>
+<p>证书中的整数计算用内核检查；没有以 <code>native_decide</code>、证明占位、自设公理或图的额外性质替代原命题。脚本用途分开：<code>verify49.py</code> 核对有限数值，Lean 核对数值及其数学意义，两者不是同一项验收。</p>
+<h2>09　参考与报告生成</h2>
+<p><strong>原题与定义：</strong>Wen-li Wang, Akbar Jahanbani, “Sharp Bounds for the Degree-Ratio Sombor Index via Spectral Radii,” <em>MATCH Communications in Mathematical and in Computer Chemistry</em>, 98(1), 379–396（卷期标为 2027），<a href="https://doi.org/10.46793/match.98-1.26326">DOI: 10.46793/match.98-1.26326</a>。见第 379–380 页定义及第 394–395 页猜想。<a href="https://match.pmf.kg.ac.rs/electronic_versions/Match98/n1/match98n1_379-396.pdf">期刊 PDF</a>。</p>
+<p><strong>形式化依赖：</strong><a href="https://github.com/leanprover-community/mathlib4/tree/v4.37.1">Mathlib v4.37.1</a>；实对称算子的 Rayleigh 极值、平方根、有限简单图的树判据等来自该版本。表中见证、精确证书与臂系归约是本报告的检验对象。</p>
+<p>编辑 <code>WJ49-report.html</code> 和 <code>report.css</code> 后，在同目录用 Python 3 和 PyMuPDF 1.26.6 执行 <code>python3 build_report.py</code>。图 1 直接由见证的 49 个编号和边生成，无图片下载依赖。</p>
+</section>
+</main>
+</html>

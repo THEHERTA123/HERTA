@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8">
+<title>九格和积形附录：最小列积 65,520 | TD974B0-R3</title>
+<style>
+@page{size:A4;margin:0}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;background:#eef3f7;color:#18273a;font-family:"Noto Sans CJK SC","Microsoft YaHei",sans-serif;font-size:10.7pt;line-height:1.59}
+body{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.page{width:210mm;height:297mm;background:#fff;position:relative;padding:15mm 20mm 18mm;break-after:page}
+.page:last-child{break-after:auto}
+.mast,.foot{display:flex;justify-content:space-between;align-items:center;color:#3b5970;font-size:8.5pt;font-weight:600;letter-spacing:.05em}
+.mast{padding-bottom:3.5mm;border-bottom:1px solid #cad7e0}
+.foot{position:absolute;left:20mm;right:20mm;bottom:11mm;padding-top:3.5mm;border-top:1px solid #cad7e0}
+h1{font-size:30pt;line-height:1.23;letter-spacing:-.02em;margin:6mm 0 2mm;color:#15324b}
+.deck{font-size:11pt;color:#35536a;margin:0 0 4mm}
+h2{font-size:18.5pt;line-height:1.3;color:#14384d;margin:5mm 0 2mm;font-weight:750}
+h3{font-size:12pt;color:#154e59;margin:3mm 0 1mm}
+p{margin:0 0 2.35mm}
+a{color:#075b72;text-decoration:underline;text-decoration-color:#79a2ad;text-underline-offset:2px}
+.call{padding:3.2mm 4mm;background:#eaf5f3;border-left:3px solid #14756a;color:#153d41;margin:3mm 0}
+.call p:last-child{margin-bottom:0}
+table{border-collapse:separate;border-spacing:0;text-align:center;color:#153a4e;font-variant-numeric:tabular-nums;margin:1mm auto 2.8mm}
+table.grid td,table.grid th{width:15mm;height:8.2mm;border-right:1px solid #d5e3e8;border-bottom:1px solid #d5e3e8}
+table.grid td:first-child,table.grid th:first-child{border-left:1px solid #d5e3e8}
+table.grid tr:first-child>*{border-top:1px solid #d5e3e8}
+table.grid th{color:#345865;font-size:8.6pt;background:#f0f5f7;font-weight:600}
+table.grid td.n{background:#e0f1ec;color:#16483e;font-weight:650}
+table.grid td.empty{background:#f8fafc;color:#93a9b6}
+table.grid td.total,table.grid th.total{min-width:23mm;background:#f7fafb;color:#225970;font-size:9.2pt}
+table.compare{width:100%;margin:1.5mm 0 3mm;font-size:9.4pt;text-align:left}
+table.compare td,table.compare th{border-bottom:1px solid #d6e0e8;vertical-align:top;padding:1.4mm 2mm}
+table.compare th{background:#f0f5f7;color:#1d4b5c}
+caption{caption-side:bottom;text-align:center;font-size:8.8pt;color:#456176;padding-top:1.5mm}
+.eq{text-align:center;margin:2mm 0;font-family:"DejaVu Serif","Noto Sans CJK SC",serif;font-size:11.8pt;line-height:1.6;color:#153b50}
+.eq var{font-family:"DejaVu Serif",serif}
+.mono,code,pre{font-family:"DejaVu Sans Mono","Noto Sans Mono CJK SC",monospace}
+code{font-size:.93em;color:#20505e}
+pre{margin:2mm 0 3mm;padding:2.6mm 3mm;white-space:pre-wrap;overflow-wrap:anywhere;background:#f1f5f8;border:1px solid #d8e3ea;color:#19374a;font-size:8.55pt;line-height:1.5}
+.small{font-size:9.2pt;color:#3f596d}
+.refs{padding-left:5.5mm;margin:1.4mm 0 0}
+.refs li{margin-bottom:1.3mm}
+.hash{font-size:8pt;overflow-wrap:anywhere;word-break:break-all}
+.step{display:inline-block;margin-right:1.5mm;color:#137469;font-variant-numeric:tabular-nums}
+@media screen{.page{margin:10mm auto;box-shadow:0 3px 15px #152d4428}}
+@media print{html,body{background:#fff}.page{margin:0}}
+</style>
+<body>
+<section class="page" id="p1">
+<div class="mast"><span>组合数学 · 可复验报告 · 附录</span><span>TD974B0 · R3</span></div>
+<h1>九格和积形附录：<br>最小列积是 65,520</h1>
+<p class="deck">与《九格和积形：最小行和是 546》使用同一掩模及见证</p>
+<div class="call"><p><strong>新增结果。</strong>对固定掩模 <code>1100 / 1100 / 0111 / 0011</code> 的任意合法填法，公共列积 <var>P≥65,520</var>。行和下界 <var>S≥546</var> 与列积下界可由<strong>同一</strong>张表达到。新版 Lean 定理是 <code>Fmin.bothMinima</code>。</p></div>
+<p>依行填 <code>126,420 / 520,26 / 6,180,360 / 364,182</code>，各数填入对应行的非空格，空格忽略。四行和都为 546，四列积均为 65,520，九项正且两两不同。下文只证列积下界，不声称最优表唯一，也不涉及 Friedman 清单 #30 的八格题。</p>
+<h2>01　若列积更小，参数必须落在哪里？</h2>
+<p>沿用正文记号：四行非空数为 <var>a,b</var>；<var>c,d</var>；<var>e,f,g</var>；<var>h,i</var>。已有行和下界 <var>S≥546</var>。交换最右两列可令 <var>f&lt;g</var>。取 <var>t=gcd(f,g)</var>，写 <var>f=tu</var>、<var>g=tv</var>，其中 <var>0&lt;u&lt;v</var> 且互素。由 <var>fh=gi</var> 得 <var>h=wv</var>、<var>i=wu</var>。设 <var>z=u+v</var>，则</p>
+<div class="eq"><var>S=zw</var>, &emsp; <var>P=tuvw</var>, &emsp; <var>e=z(w-t)&gt;0</var>.</div>
+<p>因为 <var>e</var> 在第二列，<var>e</var> 整除 <var>P</var>；又有 <var>z</var> 整除 <var>e</var>，所以 <var>z</var> 整除 <var>P=tuvw</var>。由 <var>gcd(u,v)=1</var>，<var>z=u+v</var> 分别与 <var>u,v</var> 互素，故 <var>z</var> 必整除 <var>tw</var>。</p>
+<p>假设 <var>P≤65,519</var>。因为 <var>uv≥2</var> 且 <var>0&lt;t&lt;w</var>，所以 <var>2tw≤65,519</var>，从而 <var>t&lt;182</var>（否则 <var>2tw≥2·182·183</var>）。于是只须枚举</p>
+<div class="eq">
+<var>1≤t≤181</var>, &emsp; <var>t&lt;w≤⌊65,519/(2t)⌋</var>,<br>
+<var>3≤z≤min(tw, 1+⌊65,519/(tw)⌋)</var>, &emsp; <var>0&lt;u&lt;⌊(z+1)/2⌋</var>.
+</div>
+<p>其中 <var>z</var> 的第二个上界用 <var>u+v≤1+uv</var>（展开 <var>(u−1)(v−1)≥0</var>）及 <var>uv≤65,519/(tw)</var> 得到。另须 <var>z</var> 整除 <var>tw</var>，且 <var>zw≥546</var>。这些不等式从合法填法和「列积比见证更小」推出，不是额外限制。</p>
+<h3>末端检查</h3>
+<p>由 <var>v=z-u, S=zw, e=S-zt, P=tuvw</var> 恢复数值，再按正文检查首两行：<var>1≤a&lt;S</var>，<var>a</var> 整除 <var>P</var>，且 <var>(S-a)(S-P/a)e=P</var>。<code>faithfulParam</code> 和 <code>forcedP</code> 将任意假定反例送到必返回真的有限扫描。</p>
+<div class="foot"><span>九格和积形 · 列积下界的完备归约</span><span>1 / 2</span></div>
+</section>
+
+<section class="page" id="p2">
+<div class="mast"><span>组合数学 · 可复验报告 · 附录</span><span>TD974B0 · R3</span></div>
+<h2>02　分块如何保证不漏解？</h2>
+<p><code>pScan</code> 逐个处理 <var>t=0,…,181</var>；0 为退化项，与正参数分开检查。每个正 <var>t</var> 的 <var>w</var> 范围被切成相邻的半开区间，每段最多 401 个待检查整数。按 <var>w</var> 分块限制单次内核求值的内存，不改变实际搜索空间。</p>
+<table class="compare">
+<tr><th>Lean 环节</th><th>所证明的事</th></tr>
+<tr><td><code>blockNo</code></td><td>一个区间的布尔核验推出，这段中的每个 <var>w</var> 都不能得到候选。</td></tr>
+<tr><td><code>joinNo</code>、<code>totalNo</code></td><td>只在区间端点吻合时拼相邻的两段；覆盖全范围后得到原来的 <code>pScan t = false</code>。如果生成器漏段，拼接证明不会通过。</td></tr>
+<tr><td><code>Fin.cases</code>、<code>Fmin.bothMinima</code></td><td>逐项合并全部 182 个 <var>t</var>，与 <code>forcedP</code> 矛盾，排除一切更小的列积。再合并行和下界与共同见证。</td></tr>
+</table>
+<p>列积扩展共有 <strong>1,037</strong> 个区间，分布于 232 个数值模块；另有 12 个按 <var>t</var> 的合并模块。数值部分由 <code>decide +kernel</code> 验证；1,037 是区间数，不是解数。</p>
+<h2>03　离线复验命令与日志</h2>
+<p>解压随附的 <code>Friedman-nine-repro.zip</code>。需要 Python 3 和官方 Lean 4.37.1，无须 Mathlib、网络、第三方 Python 包或已有编译产物。<code>lean-fresh</code> 必须是尚未创建的目录；最后一个参数替换为该版本 Lean 的可执行文件完整路径。</p>
+<pre>lean --version
+python3 buildprod.py lean-fresh /absolute/path/to/lean
+# 或 Windows PowerShell:
+python .\buildprod.py .\lean-fresh 'C:\path\to\lean.exe'</pre>
+<p>驱动先运行原行和生成器，再编列积扩展。逐模块执行 <code>lean -j1 -s 65536 -o 模块名.olean 模块名.lean</code>。原作者与非作者的实编日志均输出：</p>
+<pre>'Fmin.bothMinima' depends on axioms: [propext, Classical.choice, Quot.sound]</pre>
+<p class="small">重编包 SHA-256：<code class="hash">588dc5d0da881ff9b41aaf024d30a923ebee1f5c8b569cc7e0f417e04b9ddab5</code><br>
+列积生成器 SHA-256：<code class="hash">8134fd3bf233683c32338a8db8a06b7d93a76b6da41ad5d3b69a92cbd2028507</code></p>
+<p class="small">出处：<a href="https://erich-friedman.github.io/mathmagic/1018.html">Friedman 2018 年 10 月原题</a>。<a href="https://github.com/erich-friedman/erich-friedman.github.io/commit/f626cc289189">2023-05-10 存档</a>已载同形的 GS 表，印数有误；本文不主张首解，仅交可复算见证与严格最小性证明。</p>
+<div class="foot"><span>九格和积形 · 列积证书与复验</span><span>2 / 2</span></div>
+</section></body></html>

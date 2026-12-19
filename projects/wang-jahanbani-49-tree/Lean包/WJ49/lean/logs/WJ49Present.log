@@ -1,0 +1,14 @@
+WJ49Present.lean:49:41: warning: This simp argument is unused:
+  Function.comp_def
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [s.gf, t.gf]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+WJ49Present.lean:50:15: warning: This simp argument is unused:
+  Function.comp_def
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [s.fg, t.fg]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`

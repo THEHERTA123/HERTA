@@ -1,0 +1,85 @@
+{
+  "题名": "A193574第4问-当n大于等于2时最小非整除因子大于n则等于约数和",
+  "来源": "D:\\数学证明\\open-problems\\batch2\\A193574",
+  "实际结论": "对每个自然数 n≥2，若 a(n)（整除 σ(n) 但不整除 n 的最小正整数）大于 n，则 a(n)=σ(n)。",
+  "说明": "PDF、可编辑 HTML、完整 Lean 源码（Hoft.lean/IdentityAudit.lean）及证明与查重记录；仅归档该第4问，不扩大为全序列结论。",
+  "文件数": 15,
+  "总字节": 206683,
+  "文件": [
+    {
+      "path": "A193574第4问-当n大于等于2时最小非整除因子大于n则等于约数和.pdf",
+      "bytes": 173134,
+      "sha256": "94461b615d180110d9f53bee279ff6c35b57e4f64928a6a6829e1d2339489f4a"
+    },
+    {
+      "path": "Lean包/A193574/build.log",
+      "bytes": 1422,
+      "sha256": "34281588bc103844bc204d4474d913ad17986db98761b5d738eb0f6f93e86e49"
+    },
+    {
+      "path": "Lean包/A193574/build_hoft.py",
+      "bytes": 2193,
+      "sha256": "b2e43992e4d224a15b37c88ab25fb381d6e18fda51bdce0eaf1610a1e5e8a6c1"
+    },
+    {
+      "path": "Lean包/A193574/check.sh",
+      "bytes": 830,
+      "sha256": "ca08bd9b2820718bc230b70a0a40258ee3cf8329eb0f66ac62f66185381f7db8"
+    },
+    {
+      "path": "Lean包/A193574/Hoft.lean",
+      "bytes": 5047,
+      "sha256": "02ce96363725610c9e96bb98887f0fcd3ca34e92e090ae9fe301566b411db38d"
+    },
+    {
+      "path": "Lean包/A193574/IdentityAudit.lean",
+      "bytes": 1316,
+      "sha256": "632dab6819891e6e2262e1c23757e1ace834bb64925d05a219d2e42e962f5de1"
+    },
+    {
+      "path": "Lean包/A193574/lakefile.toml",
+      "bytes": 189,
+      "sha256": "739bf16ded86e2399cc287b5119884b04765b5cc016c32fc49172489f7340fbf"
+    },
+    {
+      "path": "Lean包/A193574/lean-toolchain",
+      "bytes": 25,
+      "sha256": "8fb7c58358b1b6d48fcc33c9b1346e0b3e1e0fca517e1e3c0f8d36860b75c205"
+    },
+    {
+      "path": "Lean包/A193574/回执-SHA256.json",
+      "bytes": 2271,
+      "sha256": "83142bde3a4c4a6a7dc8f5bff8cee8d0d7ca972c7e51be946e2a71f96d799414"
+    },
+    {
+      "path": "可编辑稿/A193574-Hoft.html",
+      "bytes": 8284,
+      "sha256": "793fad8903ccd7b58879f025d6ab9a59be5290eca7d1d06f70a9c38767812541"
+    },
+    {
+      "path": "已有证明日志查重/A193574-查重-R4.md",
+      "bytes": 1799,
+      "sha256": "ccfc8faf9418d386e2f133023ae50cdafbd3e26c063d8eaf288155bee4a33907"
+    },
+    {
+      "path": "已有证明日志查重/复验报告.md",
+      "bytes": 3728,
+      "sha256": "832b7b4e713fa268fad0714f9ab311a9a5402586fa06308a9aff27fa327a929d"
+    },
+    {
+      "path": "已有证明日志查重/归档清单-R5.tsv",
+      "bytes": 2011,
+      "sha256": "85bb3dfaef652a8bdb72b54e649afc8b8e565db6d38ae6ca2864ba5c5b8c97cf"
+    },
+    {
+      "path": "已有证明日志查重/非作者逐页审查-R5.md",
+      "bytes": 706,
+      "sha256": "07a08bd45e69bfeb5c1ecdb68c33a5d682cf2ff34f97f675675f58e559fd6aa7"
+    },
+    {
+      "path": "讲义原文/A193574第4问复验报告.md",
+      "bytes": 3728,
+      "sha256": "832b7b4e713fa268fad0714f9ab311a9a5402586fa06308a9aff27fa327a929d"
+    }
+  ]
+}

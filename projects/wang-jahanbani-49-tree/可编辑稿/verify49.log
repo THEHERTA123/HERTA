@@ -1,0 +1,5 @@
+order, undirected edges, degree histogram: 49 48 [(1, 12), (2, 35), (3, 1), (11, 1)]
+47 candidates: largest rational upper ratio, k, min integer gap: 45945759500000/455568594377883 11 44649413458020
+witness: H_U, mass, energy, exact integer gap: 23997058 6605524465603296 79999396162147080 59020219299349204903488
+witness: rational lower ratio: 83332704335569875000/825589342299485932829
+strict rational cut verified: 1009/10000
