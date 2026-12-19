@@ -1,11 +1,13 @@
 # Branching workflow
 
-This repository uses a small, reviewable Git workflow.
+The repository keeps `main` as the clean aggregate branch. Problem-named branches provide focused entry points for the corresponding result.
 
-- `main` is the stable branch published for readers.
-- `results/math-collection` is the feature branch for this upload batch.
-- Future additions should use a short-lived branch named `results/<topic>` or `proof/<topic>`.
-- Keep one logical result per commit when practical.
-- Merge into `main` only after checking the file list, duplicate policy, and README links.
+- `main` is the stable aggregate collection.
+- `a193574-divisor-sum` focuses on the A193574 divisor-sum problem.
+- `friedman-nine-grid` focuses on the Friedman nine-cell sum/product problem.
+- `wang-jahanbani-49-tree` focuses on the Wang–Jahanbani 49-vertex tree problem.
+- `hex-grid-12456` focuses on the hexagonal-grid 12456 problem.
+- `sun-conjecture-2` focuses on Sun conjecture 2.
+- `triangle-free-domination` focuses on the triangle-free graph domination inequality.
 
-The current upload was assembled on `results/math-collection`, then merged into `main` so both the review history and the published state remain visible.
+Each focused branch points to the same organized collection so that the full source, logs, catalog, and PDF remain available when a reader opens a problem branch. New work should use the problem name in the branch name and keep one canonical copy of each result.
