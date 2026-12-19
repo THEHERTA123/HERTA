@@ -1,0 +1,6 @@
+<stdin>:1:0: error: unknown module prefix 'Mathlib'
+
+No directory 'Mathlib' or file 'Mathlib.olean' in the search path entries:
+d:\数学证明\lean-4.37.1-windows\lib\lean
+
+exit=1

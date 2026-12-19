@@ -1,0 +1,3 @@
+'WJ.top_isGreatest' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WJ.edgeVal_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WJ.strict49' depends on axioms: [propext, Classical.choice, Quot.sound]

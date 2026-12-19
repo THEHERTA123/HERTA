@@ -1,0 +1,990 @@
+{
+  "题名": "Wang-Jahanbani猜想1-49点树使q除以DRSO严格超过所有同阶平衡蜘蛛及路径",
+  "来源": "D:\\\\数学证明\\\\open-problems\\\\batch2\\\\Tree\\\\WJ49-R5",
+  "实际结论": "存在49点树，其 q/DRSO 严格超过同阶全部平衡蜘蛛（含路径比较）；这是 Wang–Jahanbani 猜想1的反例，不主张49为最小反例或全树最优。",
+  "说明": "PDF、可编辑 HTML/CSS/脚本、完整 Lean 模块与编译日志，以及非作者独立复核/查重材料。",
+  "文件数": 196,
+  "总字节": 1104973,
+  "文件": [
+    {
+      "path": "Lean包/WJ49/lean/Arm0.lean",
+      "bytes": 111,
+      "sha256": "9654cf5b23d4a407ea7c9ee264972d4b0415087a8009a1c1a9c27fb037caf7b1"
+    },
+    {
+      "path": "Lean包/WJ49/lean/Arm1.lean",
+      "bytes": 111,
+      "sha256": "7927ee6f3a19fd8c5bd816428fa095aeb56f40c44e2117ee2bcede8ce51299cf"
+    },
+    {
+      "path": "Lean包/WJ49/lean/Arm10.lean",
+      "bytes": 113,
+      "sha256": "91aed348f344b6eda506b271a899a3f622c119ae7218f7cdf3a117db831920f8"
+    },
+    {
+      "path": "Lean包/WJ49/lean/Arm11.lean",
+      "bytes": 113,
+      "sha256": "45022f6d9e62552372c1c3a11b439b43dcae0ad8845c6e8584870643eae3d1f6"
+    },
+    {
+      "path": "Lean包/WJ49/lean/Arm12.lean",
+      "bytes": 113,
+      "sha256": "ba1a8e7018435507b310fe24d65beba59ad75b65fc370309695d452ad8d88c9c"
+    },
+    {
+      "path": "Lean包/WJ49/lean/Arm13.lean",
+      "bytes": 113,
+      "sha256": "6bffb6cf417b42a7c8cc7fa4b4384c1c524da06a6a34eca2f95bb32441aa486f"
+    },
+    {
+      "path": "Lean包/WJ49/lean/Arm14.lean",
+      "bytes": 113,
+      "sha256": "03e7a981ef109644b2a8f67f8a79d77550ba8488bcabeb6b6aaa1f1caf921679"
+    },
+    {
+      "path": "Lean包/WJ49/lean/Arm15.lean",
+      "bytes": 113,
+      "sha256": "c06b276df3004d8aaad7b67042f5c454ebb072769c62bd4f5a16d4f59e03f5c6"
+    },
+    {
+      "path": "Lean包/WJ49/lean/Arm16.lean",
+      "bytes": 113,
+      "sha256": "b20f61e2a83506e5d2296c3c33681806e67e3e6e078532ab427562e10ed1d96c"
+    },
+    {
+      "path": "Lean包/WJ49/lean/Arm17.lean",
+      "bytes": 113,
+      "sha256": "f45858a793f8a77f04231ebd0eef1f78fc1ce9266cb9d0336397a5f2f947c3aa"
+    },
+    {
+      "path": "Lean包/WJ49/lean/Arm18.lean",
+      "bytes": 113,
+      "sha256": "1799b04890fd2e5ebcad74513c090476180a069f8e04a0ab50b972ad40342d86"
+    },
+    {
+      "path": "Lean包/WJ49/lean/Arm19.lean",
+      "bytes": 113,
+      "sha256": "2b38e6466827e61bdc4cc107c075c5220badf74eef24e1bf7d213d2a22a9c444"
+    },
+    {
+      "path": "Lean包/WJ49/lean/Arm2.lean",
+      "bytes": 111,
+      "sha256": "aeb875ab5cfe63b203033b5de7961a5b60671f00fdf6e634fe51c62f1b4dff47"
+    },
+    {
+      "path": "Lean包/WJ49/lean/Arm20.lean",
+      "bytes": 113,
+      "sha256": "e7aac4d3b53f9e5d8a86cbccb575b547652649dcc12691127ca47d8bb2e9c130"
+    },
+    {
+      "path": "Lean包/WJ49/lean/Arm21.lean",
+      "bytes": 113,
+      "sha256": "ac7d168cb5818d4195538752a9595555c09f9147bc4a191de729961c86c85cad"
+    },
+    {
+      "path": "Lean包/WJ49/lean/Arm22.lean",
+      "bytes": 113,
+      "sha256": "fb1ba981b02bee2995bd485026cf25f12c82cde6220f2ee3cf829d65f9ccf304"
+    },
+    {
+      "path": "Lean包/WJ49/lean/Arm23.lean",
+      "bytes": 113,
+      "sha256": "58da074802803248bd61032c0d8ff5729bf3e8b57d1d71f408c3ec7aec2593bd"
+    },
+    {
+      "path": "Lean包/WJ49/lean/Arm24.lean",
+      "bytes": 113,
+      "sha256": "aed82962138a9545f212d4fabe84c375aa352ce7901543b3821a9661d86bbf85"
+    },
+    {
+      "path": "Lean包/WJ49/lean/Arm25.lean",
+      "bytes": 113,
+      "sha256": "2dfc6fd5175e773fbb69289ab33694268efc3fa5573ec0c3893688171f0101a2"
+    },
+    {
+      "path": "Lean包/WJ49/lean/Arm26.lean",
+      "bytes": 113,
+      "sha256": "0c8d9c62bca2949d37ea04583caf5815531d324cb5022f8b7c4bc65351d078f3"
+    },
+    {
+      "path": "Lean包/WJ49/lean/Arm27.lean",
+      "bytes": 113,
+      "sha256": "714efc394358db048d57b25e3ac21a3d52d761ff08f43ac4301fdaf56cdb17ba"
+    },
+    {
+      "path": "Lean包/WJ49/lean/Arm28.lean",
+      "bytes": 113,
+      "sha256": "9c1096661d8eedeb655143305e205308691ae32d85aa3b39719e04667038f94c"
+    },
+    {
+      "path": "Lean包/WJ49/lean/Arm29.lean",
+      "bytes": 113,
+      "sha256": "2b0402602193102f412f350d6d0d7f4f61cf1dd2e2f87dfa461d24e22d3ea83b"
+    },
+    {
+      "path": "Lean包/WJ49/lean/Arm3.lean",
+      "bytes": 111,
+      "sha256": "13e5f3ef3eee42d050da333e363a99322a756c5ec63dc2233d7bb08566599af6"
+    },
+    {
+      "path": "Lean包/WJ49/lean/Arm30.lean",
+      "bytes": 113,
+      "sha256": "3073eb2b71b279026ae7a4146c46fa6697729ae6dfedfaf34301376cd0d09c38"
+    },
+    {
+      "path": "Lean包/WJ49/lean/Arm31.lean",
+      "bytes": 113,
+      "sha256": "94a16db54ae2d64a5da6fd1f9f719d20e462e62bf15dd5277d4b00554b923703"
+    },
+    {
+      "path": "Lean包/WJ49/lean/Arm32.lean",
+      "bytes": 113,
+      "sha256": "12efee2b62eec797cf511c1620c860b0a3f89b513af1330895e05737d1d0196f"
+    },
+    {
+      "path": "Lean包/WJ49/lean/Arm33.lean",
+      "bytes": 113,
+      "sha256": "887df68360e4d56507f5c831d5883b99ffa5b3180f9fd9fba4305e65581ea531"
+    },
+    {
+      "path": "Lean包/WJ49/lean/Arm34.lean",
+      "bytes": 113,
+      "sha256": "822627806c86c5e1eed3be2f0b42591ccc36be68ef06e7da7024e7b47a039d99"
+    },
+    {
+      "path": "Lean包/WJ49/lean/Arm35.lean",
+      "bytes": 113,
+      "sha256": "0e2c89d2cd15a3ee00cb06cbeef20963e831451ed729c65f9860b8313d6b321d"
+    },
+    {
+      "path": "Lean包/WJ49/lean/Arm36.lean",
+      "bytes": 113,
+      "sha256": "721c33cb8218c5533d1acde0271c9aafa8da22d2b34a107b7e2777a5d6ca9f8c"
+    },
+    {
+      "path": "Lean包/WJ49/lean/Arm37.lean",
+      "bytes": 113,
+      "sha256": "aa82112e773f6f507feae7abd1aca8e02bf5c9f3b7dcbcc683b5cc92d88f3b2d"
+    },
+    {
+      "path": "Lean包/WJ49/lean/Arm38.lean",
+      "bytes": 113,
+      "sha256": "f8a5825aa3188503bc51f816dd8d3e0812a93a40659124bfa25b93dc26cf4df3"
+    },
+    {
+      "path": "Lean包/WJ49/lean/Arm39.lean",
+      "bytes": 113,
+      "sha256": "34bd1a0ca89b17101701c5fa5f7f3cb8df9908bd3db083efe4c999e6519ae27a"
+    },
+    {
+      "path": "Lean包/WJ49/lean/Arm4.lean",
+      "bytes": 111,
+      "sha256": "d66e8b49463ab01caa29a90fdc2c416631739d44892fed988ee4b58fad029022"
+    },
+    {
+      "path": "Lean包/WJ49/lean/Arm40.lean",
+      "bytes": 113,
+      "sha256": "5bfbebfefef2d85bdfddc0065b8e0326fbb678f75e783c4896f69801e9e03bac"
+    },
+    {
+      "path": "Lean包/WJ49/lean/Arm41.lean",
+      "bytes": 113,
+      "sha256": "b975e19fc35fe0bbb8dcad0c9d7e834a1696fcf4c3b4f4a54ab617fabadbb6e9"
+    },
+    {
+      "path": "Lean包/WJ49/lean/Arm42.lean",
+      "bytes": 113,
+      "sha256": "617f104d3d54605df06133e91b4951d8f7bf8fa27366def8abf96ed19fe12532"
+    },
+    {
+      "path": "Lean包/WJ49/lean/Arm43.lean",
+      "bytes": 113,
+      "sha256": "ec8afca6ca9b91dd48faa55733926566cdcc85f4d13f579d772d8593f43dd639"
+    },
+    {
+      "path": "Lean包/WJ49/lean/Arm44.lean",
+      "bytes": 113,
+      "sha256": "9121e50c8aeacb3883338eaa880cb613dba8aca8cc037d36948f007fcbff7a4a"
+    },
+    {
+      "path": "Lean包/WJ49/lean/Arm45.lean",
+      "bytes": 113,
+      "sha256": "833abf5139670cacc9df26aba9be4d4d43a0ec61018da1a9e3cf195e8d5e0a68"
+    },
+    {
+      "path": "Lean包/WJ49/lean/Arm46.lean",
+      "bytes": 113,
+      "sha256": "979997458b866ca71a46107d1e718751f06e7d39cd201097790052a9450ccb3d"
+    },
+    {
+      "path": "Lean包/WJ49/lean/Arm5.lean",
+      "bytes": 111,
+      "sha256": "5b64b4703d63e7c1853d3343d5869fbcf48463dc4ad1b139bd2ac2c65c4a0d8b"
+    },
+    {
+      "path": "Lean包/WJ49/lean/Arm6.lean",
+      "bytes": 111,
+      "sha256": "8546d8dca4d175f29429af09f80699bf5f0e5213b4c109cd2cd325f028471d75"
+    },
+    {
+      "path": "Lean包/WJ49/lean/Arm7.lean",
+      "bytes": 111,
+      "sha256": "7bc74557f5beecf7e1a35ed5393ed8de8db8ba99af8608bf658de615b347617b"
+    },
+    {
+      "path": "Lean包/WJ49/lean/Arm8.lean",
+      "bytes": 111,
+      "sha256": "5f9c74c4c735153d04413a0e9c9577ea1d916d8be05924c2551348692a321186"
+    },
+    {
+      "path": "Lean包/WJ49/lean/Arm9.lean",
+      "bytes": 111,
+      "sha256": "417f74a3d32d59b11b88f4f6bddbbc4aa9e4345f0aaca7cb649e4994282e62e4"
+    },
+    {
+      "path": "Lean包/WJ49/lean/logs/Arm0.exit",
+      "bytes": 2,
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+    },
+    {
+      "path": "Lean包/WJ49/lean/logs/Arm0.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "Lean包/WJ49/lean/logs/Arm1.exit",
+      "bytes": 2,
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+    },
+    {
+      "path": "Lean包/WJ49/lean/logs/Arm1.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "Lean包/WJ49/lean/logs/Arm10.exit",
+      "bytes": 2,
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+    },
+    {
+      "path": "Lean包/WJ49/lean/logs/Arm10.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "Lean包/WJ49/lean/logs/Arm11.exit",
+      "bytes": 2,
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+    },
+    {
+      "path": "Lean包/WJ49/lean/logs/Arm11.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "Lean包/WJ49/lean/logs/Arm12.exit",
+      "bytes": 2,
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+    },
+    {
+      "path": "Lean包/WJ49/lean/logs/Arm12.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "Lean包/WJ49/lean/logs/Arm13.exit",
+      "bytes": 2,
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+    },
+    {
+      "path": "Lean包/WJ49/lean/logs/Arm13.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "Lean包/WJ49/lean/logs/Arm14.exit",
+      "bytes": 2,
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+    },
+    {
+      "path": "Lean包/WJ49/lean/logs/Arm14.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "Lean包/WJ49/lean/logs/Arm15.exit",
+      "bytes": 2,
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+    },
+    {
+      "path": "Lean包/WJ49/lean/logs/Arm15.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "Lean包/WJ49/lean/logs/Arm16.exit",
+      "bytes": 2,
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+    },
+    {
+      "path": "Lean包/WJ49/lean/logs/Arm16.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "Lean包/WJ49/lean/logs/Arm17.exit",
+      "bytes": 2,
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+    },
+    {
+      "path": "Lean包/WJ49/lean/logs/Arm17.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "Lean包/WJ49/lean/logs/Arm18.exit",
+      "bytes": 2,
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+    },
+    {
+      "path": "Lean包/WJ49/lean/logs/Arm18.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "Lean包/WJ49/lean/logs/Arm19.exit",
+      "bytes": 2,
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+    },
+    {
+      "path": "Lean包/WJ49/lean/logs/Arm19.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "Lean包/WJ49/lean/logs/Arm2.exit",
+      "bytes": 2,
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+    },
+    {
+      "path": "Lean包/WJ49/lean/logs/Arm2.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "Lean包/WJ49/lean/logs/Arm20.exit",
+      "bytes": 2,
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+    },
+    {
+      "path": "Lean包/WJ49/lean/logs/Arm20.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "Lean包/WJ49/lean/logs/Arm21.exit",
+      "bytes": 2,
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+    },
+    {
+      "path": "Lean包/WJ49/lean/logs/Arm21.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "Lean包/WJ49/lean/logs/Arm22.exit",
+      "bytes": 2,
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+    },
+    {
+      "path": "Lean包/WJ49/lean/logs/Arm22.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "Lean包/WJ49/lean/logs/Arm23.exit",
+      "bytes": 2,
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+    },
+    {
+      "path": "Lean包/WJ49/lean/logs/Arm23.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "Lean包/WJ49/lean/logs/Arm24.exit",
+      "bytes": 2,
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+    },
+    {
+      "path": "Lean包/WJ49/lean/logs/Arm24.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "Lean包/WJ49/lean/logs/Arm25.exit",
+      "bytes": 2,
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+    },
+    {
+      "path": "Lean包/WJ49/lean/logs/Arm25.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "Lean包/WJ49/lean/logs/Arm26.exit",
+      "bytes": 2,
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+    },
+    {
+      "path": "Lean包/WJ49/lean/logs/Arm26.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "Lean包/WJ49/lean/logs/Arm27.exit",
+      "bytes": 2,
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+    },
+    {
+      "path": "Lean包/WJ49/lean/logs/Arm27.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "Lean包/WJ49/lean/logs/Arm28.exit",
+      "bytes": 2,
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+    },
+    {
+      "path": "Lean包/WJ49/lean/logs/Arm28.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "Lean包/WJ49/lean/logs/Arm29.exit",
+      "bytes": 2,
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+    },
+    {
+      "path": "Lean包/WJ49/lean/logs/Arm29.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "Lean包/WJ49/lean/logs/Arm3.exit",
+      "bytes": 2,
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+    },
+    {
+      "path": "Lean包/WJ49/lean/logs/Arm3.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "Lean包/WJ49/lean/logs/Arm30.exit",
+      "bytes": 2,
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+    },
+    {
+      "path": "Lean包/WJ49/lean/logs/Arm30.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "Lean包/WJ49/lean/logs/Arm31.exit",
+      "bytes": 2,
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+    },
+    {
+      "path": "Lean包/WJ49/lean/logs/Arm31.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "Lean包/WJ49/lean/logs/Arm32.exit",
+      "bytes": 2,
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+    },
+    {
+      "path": "Lean包/WJ49/lean/logs/Arm32.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "Lean包/WJ49/lean/logs/Arm33.exit",
+      "bytes": 2,
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+    },
+    {
+      "path": "Lean包/WJ49/lean/logs/Arm33.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "Lean包/WJ49/lean/logs/Arm34.exit",
+      "bytes": 2,
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+    },
+    {
+      "path": "Lean包/WJ49/lean/logs/Arm34.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "Lean包/WJ49/lean/logs/Arm35.exit",
+      "bytes": 2,
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+    },
+    {
+      "path": "Lean包/WJ49/lean/logs/Arm35.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "Lean包/WJ49/lean/logs/Arm36.exit",
+      "bytes": 2,
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+    },
+    {
+      "path": "Lean包/WJ49/lean/logs/Arm36.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "Lean包/WJ49/lean/logs/Arm37.exit",
+      "bytes": 2,
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+    },
+    {
+      "path": "Lean包/WJ49/lean/logs/Arm37.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "Lean包/WJ49/lean/logs/Arm38.exit",
+      "bytes": 2,
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+    },
+    {
+      "path": "Lean包/WJ49/lean/logs/Arm38.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "Lean包/WJ49/lean/logs/Arm39.exit",
+      "bytes": 2,
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+    },
+    {
+      "path": "Lean包/WJ49/lean/logs/Arm39.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "Lean包/WJ49/lean/logs/Arm4.exit",
+      "bytes": 2,
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+    },
+    {
+      "path": "Lean包/WJ49/lean/logs/Arm4.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "Lean包/WJ49/lean/logs/Arm40.exit",
+      "bytes": 2,
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+    },
+    {
+      "path": "Lean包/WJ49/lean/logs/Arm40.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "Lean包/WJ49/lean/logs/Arm41.exit",
+      "bytes": 2,
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+    },
+    {
+      "path": "Lean包/WJ49/lean/logs/Arm41.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "Lean包/WJ49/lean/logs/Arm42.exit",
+      "bytes": 2,
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+    },
+    {
+      "path": "Lean包/WJ49/lean/logs/Arm42.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "Lean包/WJ49/lean/logs/Arm43.exit",
+      "bytes": 2,
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+    },
+    {
+      "path": "Lean包/WJ49/lean/logs/Arm43.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "Lean包/WJ49/lean/logs/Arm44.exit",
+      "bytes": 2,
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+    },
+    {
+      "path": "Lean包/WJ49/lean/logs/Arm44.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "Lean包/WJ49/lean/logs/Arm45.exit",
+      "bytes": 2,
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+    },
+    {
+      "path": "Lean包/WJ49/lean/logs/Arm45.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "Lean包/WJ49/lean/logs/Arm46.exit",
+      "bytes": 2,
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+    },
+    {
+      "path": "Lean包/WJ49/lean/logs/Arm46.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "Lean包/WJ49/lean/logs/Arm5.exit",
+      "bytes": 2,
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+    },
+    {
+      "path": "Lean包/WJ49/lean/logs/Arm5.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "Lean包/WJ49/lean/logs/Arm6.exit",
+      "bytes": 2,
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+    },
+    {
+      "path": "Lean包/WJ49/lean/logs/Arm6.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "Lean包/WJ49/lean/logs/Arm7.exit",
+      "bytes": 2,
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+    },
+    {
+      "path": "Lean包/WJ49/lean/logs/Arm7.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "Lean包/WJ49/lean/logs/Arm8.exit",
+      "bytes": 2,
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+    },
+    {
+      "path": "Lean包/WJ49/lean/logs/Arm8.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "Lean包/WJ49/lean/logs/Arm9.exit",
+      "bytes": 2,
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+    },
+    {
+      "path": "Lean包/WJ49/lean/logs/Arm9.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "Lean包/WJ49/lean/logs/WJ49All.exit",
+      "bytes": 2,
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+    },
+    {
+      "path": "Lean包/WJ49/lean/logs/WJ49All.log",
+      "bytes": 163,
+      "sha256": "b9e5b9fd24dd2d37b2883315454f9993b2ae7ee74d6e8661388d06796abba8bc"
+    },
+    {
+      "path": "Lean包/WJ49/lean/logs/WJ49Arms.exit",
+      "bytes": 2,
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+    },
+    {
+      "path": "Lean包/WJ49/lean/logs/WJ49Arms.log",
+      "bytes": 85,
+      "sha256": "f6d23b337d36e86649fb3af0a03ce48e3920fdc00eda0cc5238be2834728eb40"
+    },
+    {
+      "path": "Lean包/WJ49/lean/logs/WJ49ArmsComplete.exit",
+      "bytes": 2,
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+    },
+    {
+      "path": "Lean包/WJ49/lean/logs/WJ49ArmsComplete.log",
+      "bytes": 86,
+      "sha256": "b96e7e4cd1733d59c5dc3bb808e0acd1ac6a2227042be36751b2f0b6b03c07f0"
+    },
+    {
+      "path": "Lean包/WJ49/lean/logs/WJ49Native.exit",
+      "bytes": 2,
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+    },
+    {
+      "path": "Lean包/WJ49/lean/logs/WJ49Native.log",
+      "bytes": 75,
+      "sha256": "d5d6bbb4383425a232b0757e5ab2b268fddc2bee0da43fefc584386d8782238c"
+    },
+    {
+      "path": "Lean包/WJ49/lean/logs/WJ49NativeTree.exit",
+      "bytes": 2,
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+    },
+    {
+      "path": "Lean包/WJ49/lean/logs/WJ49NativeTree.log",
+      "bytes": 85,
+      "sha256": "08dea187a98939e2c3509d8e501f5aa80c30be07768b6a2d0ff125973058bc47"
+    },
+    {
+      "path": "Lean包/WJ49/lean/logs/WJ49Path.exit",
+      "bytes": 2,
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+    },
+    {
+      "path": "Lean包/WJ49/lean/logs/WJ49Path.log",
+      "bytes": 84,
+      "sha256": "bbe7544ce00460f78b7b397b7556989174bafcce47b03aee335695a057ba755c"
+    },
+    {
+      "path": "Lean包/WJ49/lean/logs/WJ49Present.exit",
+      "bytes": 2,
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+    },
+    {
+      "path": "Lean包/WJ49/lean/logs/WJ49Present.log",
+      "bytes": 472,
+      "sha256": "81077a629ae3ac9cb82c0ea1e4059c08c6e2ea28dd88ae38da1c2e794dcd78e6"
+    },
+    {
+      "path": "Lean包/WJ49/lean/logs/WJ49Real.exit",
+      "bytes": 2,
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+    },
+    {
+      "path": "Lean包/WJ49/lean/logs/WJ49Real.log",
+      "bytes": 227,
+      "sha256": "879f55675bf8f41996f47f98e4b2e5ccaf483e016dfd60ed4421bd27df6c2f4f"
+    },
+    {
+      "path": "Lean包/WJ49/lean/logs/WJ49Relabel.exit",
+      "bytes": 2,
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+    },
+    {
+      "path": "Lean包/WJ49/lean/logs/WJ49Relabel.log",
+      "bytes": 164,
+      "sha256": "8edbfd94d9b657d0180abe05350c493edc8fd1454d1a6c31b2d51f6545c1b83b"
+    },
+    {
+      "path": "Lean包/WJ49/lean/logs/WJ49Sound.exit",
+      "bytes": 2,
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+    },
+    {
+      "path": "Lean包/WJ49/lean/logs/WJ49Sound.log",
+      "bytes": 413,
+      "sha256": "e506cfdea5dc3c813cd55ccd1a09301adaf01a40c62b60f0e8c9a2aaa79123fa"
+    },
+    {
+      "path": "Lean包/WJ49/lean/logs/WJ49Structure.exit",
+      "bytes": 2,
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+    },
+    {
+      "path": "Lean包/WJ49/lean/logs/WJ49Structure.log",
+      "bytes": 301,
+      "sha256": "49960a2d2038edbfa33fa6626ed7ddc33a28c302810115f362910b2e215a4cee"
+    },
+    {
+      "path": "Lean包/WJ49/lean/README.md",
+      "bytes": 4010,
+      "sha256": "92ee963e39fc3c8973f368350319468b7b82cc5931af2525efa9c65eb40ed125"
+    },
+    {
+      "path": "Lean包/WJ49/lean/rebuild.sh",
+      "bytes": 539,
+      "sha256": "eb874f96fbeec1e6485596ffff8a28a2ccde9799e046fe000cb834e4eeb2fa8c"
+    },
+    {
+      "path": "Lean包/WJ49/lean/SHA256SUMS",
+      "bytes": 4516,
+      "sha256": "df62facb8252828b3efccfd9d806402c116af2dee5cd268823b042ab7ee0cc5a"
+    },
+    {
+      "path": "Lean包/WJ49/lean/WJ49All.lean",
+      "bytes": 1483,
+      "sha256": "a9280a03a86cbbce528aa19ff5dacf38358a535389c64af1a278f4e708427c2d"
+    },
+    {
+      "path": "Lean包/WJ49/lean/WJ49Arms.lean",
+      "bytes": 2660,
+      "sha256": "3e0471ca3223aef20d48db2968836041f196e6c21c13e150fdedb29ae38139d3"
+    },
+    {
+      "path": "Lean包/WJ49/lean/WJ49ArmsComplete.lean",
+      "bytes": 4441,
+      "sha256": "9b074ca4b540395a2544369b34893afc0b9285432f617c492d6caece40a73d50"
+    },
+    {
+      "path": "Lean包/WJ49/lean/WJ49Native.lean",
+      "bytes": 2441,
+      "sha256": "8e787028bbe15db11fd10f43cfac9c3a3e74dd79d510b651da7386979dee7997"
+    },
+    {
+      "path": "Lean包/WJ49/lean/WJ49NativeTree.lean",
+      "bytes": 1109,
+      "sha256": "4d1bdf78116a638b4e4006205338e2334c06391be7f9ba48560ffba182fb036d"
+    },
+    {
+      "path": "Lean包/WJ49/lean/WJ49Path.lean",
+      "bytes": 1456,
+      "sha256": "62fe6edd6ad91a14682fc581a0d6f91c68d042fd466d730a5a0bdfc1cf45a6be"
+    },
+    {
+      "path": "Lean包/WJ49/lean/WJ49Present.lean",
+      "bytes": 3987,
+      "sha256": "b8e166ddf4a28e01b379a3be84b4366527b4a16f3881183e2f32d5034c7fa93a"
+    },
+    {
+      "path": "Lean包/WJ49/lean/WJ49Real.lean",
+      "bytes": 10107,
+      "sha256": "cc6874161d5bb2fa6c3542f651a232ce30da530e174f7597e85337d6cb07af70"
+    },
+    {
+      "path": "Lean包/WJ49/lean/WJ49Relabel.lean",
+      "bytes": 6189,
+      "sha256": "50f99b1dc4dcc028f204184fc3d9130b87dc7690de627cfc09014f22854f5cf7"
+    },
+    {
+      "path": "Lean包/WJ49/lean/WJ49Sound.lean",
+      "bytes": 19555,
+      "sha256": "3dada0e25ebdc74f84073738ff4bbe9362e948b54a0e11fec4cd8741904d0e86"
+    },
+    {
+      "path": "Lean包/WJ49/lean/WJ49Structure.lean",
+      "bytes": 3844,
+      "sha256": "c983d910bf768135f44e27c8d515bd71df492337cf248dc24067cdf7b4e0ebb1"
+    },
+    {
+      "path": "Wang-Jahanbani猜想1-49点树使q除以DRSO严格超过所有同阶平衡蜘蛛及路径.pdf",
+      "bytes": 289635,
+      "sha256": "088f32b2f674ef9bcf3317febc25578aa871f75cdc257676ee015289d9916440"
+    },
+    {
+      "path": "可编辑稿/build_report.py",
+      "bytes": 4164,
+      "sha256": "e6ea11f1918b07e016bde8ef30dd3ec2ec8fb9d7452acce6d76036df31254ef5"
+    },
+    {
+      "path": "可编辑稿/report.css",
+      "bytes": 1583,
+      "sha256": "89b59745c85294e0d7dbe1921d5544747b70099afa93844afed8847195cbeff2"
+    },
+    {
+      "path": "可编辑稿/verify49.log",
+      "bytes": 429,
+      "sha256": "b9c3c9b6856cabd647158e54841620e79d9959ccb30ef8def14c084433a2acfe"
+    },
+    {
+      "path": "可编辑稿/verify49.py",
+      "bytes": 2298,
+      "sha256": "013ab24b94458243805e8df2fac6dd578d34784fd78c50a33c56fd8fd112d93a"
+    },
+    {
+      "path": "可编辑稿/WJ49-contact.png",
+      "bytes": 375244,
+      "sha256": "413241ed81d74208f4d9092bd587b2b60f6b346afde17d1853a797342a7bf44e"
+    },
+    {
+      "path": "可编辑稿/WJ49-report.html",
+      "bytes": 14693,
+      "sha256": "25c0e67fc031230d9b7568b79093b6c2e273abeb0e6bf17bad9faef36dc8d30b"
+    },
+    {
+      "path": "已有证明日志查重/delivery-A2.tsv",
+      "bytes": 26798,
+      "sha256": "28ce629072462987d145d7040483d4be7c0ef0c6a0c5052bc716decdf1d0ec57"
+    },
+    {
+      "path": "已有证明日志查重/manifest-A2.tsv",
+      "bytes": 26287,
+      "sha256": "fda5d6e9d12aed529dec9787d496733c73ca7000727702e8e2ca2c389e198824"
+    },
+    {
+      "path": "已有证明日志查重/Mathlib-probe.log",
+      "bytes": 185,
+      "sha256": "cc0d367bbe6f7413ce3ecf2f84383db06965ecb90944f1b1d7cab3d5f6171455"
+    },
+    {
+      "path": "已有证明日志查重/R4-非作者读回.json",
+      "bytes": 240827,
+      "sha256": "b24a4f2ab20931f7dd94483daf348107a902176d3a1685f35559c468db59583e"
+    },
+    {
+      "path": "已有证明日志查重/R4-非作者逐页核对索引.md",
+      "bytes": 9239,
+      "sha256": "9e97826b5be76f763f662e7e00e25c01cc18095fdf50de30ee38d560c9727c2d"
+    },
+    {
+      "path": "已有证明日志查重/verify49-windows.txt",
+      "bytes": 442,
+      "sha256": "09deadbf762bf5b4a9c4b83845a21fefe344bbc7bfc3fefcfb24fcb7556aa396"
+    },
+    {
+      "path": "已有证明日志查重/WJ49-查重.md",
+      "bytes": 1973,
+      "sha256": "3b18ef7006e3b7e78af85f01916e693223620e4f6ba8bb875e4e9382afd3bfb0"
+    },
+    {
+      "path": "已有证明日志查重/WJ49和新树子族-非作者复核.md",
+      "bytes": 2846,
+      "sha256": "7cc340fc5e12066dfa89b75f5959ba9bce45d15da6c894400a52d47c2d74d5c5"
+    },
+    {
+      "path": "已有证明日志查重/交付回执-R5.tsv",
+      "bytes": 29096,
+      "sha256": "e1dac10f2809284f12814b23d4fa277f2148ddc364e99616461be0e3e48f71b1"
+    },
+    {
+      "path": "讲义原文/candidate-A2.md",
+      "bytes": 1560,
+      "sha256": "a80d82dee6de8baa08a4fd2a4a4254aea13031169f8bd5d1e1cc92d34518d30c"
+    },
+    {
+      "path": "讲义原文/WJ49-查重.md",
+      "bytes": 1973,
+      "sha256": "3b18ef7006e3b7e78af85f01916e693223620e4f6ba8bb875e4e9382afd3bfb0"
+    },
+    {
+      "path": "讲义原文/新题A2-固定直径树.md",
+      "bytes": 1802,
+      "sha256": "a629a6180e7d4be993cd8d29b1db666ad58ad85389e97733b918d1fa84fc07f6"
+    }
+  ]
+}

@@ -1,0 +1,1 @@
+'WJ.native_ratio_witness' depends on axioms: [propext, choice, Quot.sound]

@@ -1,0 +1,101 @@
+{
+  "题名": "六角格12456最少格数",
+  "来源根目录zip": "Hex30-Lean.zip",
+  "来源根目录zip_sha256": "1f6f7f19f090935c270d9e79a22a680af9c92cdafe4f698afec2361cae3d95aa",
+  "PDF来源": "open-problems\\讲义\\print\\02-Hex.pdf",
+  "TeX来源": "open-problems\\讲义\\print\\02-Hex.tex",
+  "说明": "完整Lean包由来源根目录zip解压并保留内部依赖文件名；PDF/TeX按题名命名；已有证明日志放在已有证明日志查重。",
+  "文件数": 18,
+  "文件": [
+    {
+      "path": "Lean包\\Hex30-Lean\\hex.js",
+      "bytes": 1315,
+      "sha256": "24902ca2e71d6f08939a40037db949d5acd2f001f3307f23c82f6a43a47b47a6"
+    },
+    {
+      "path": "Lean包\\Hex30-Lean\\Hex30.lean",
+      "bytes": 53026,
+      "sha256": "83d6d72d5dd3dbc419419ea73273d479f95a04cadec85ba8e4caacc7109fae27"
+    },
+    {
+      "path": "Lean包\\Hex30-Lean\\README.md",
+      "bytes": 726,
+      "sha256": "278444496d6ce2684cd05a469294873a255b195ce8d5573d403c07d6e2633d37"
+    },
+    {
+      "path": "Lean包\\Hex30-Lean\\SHA256SUMS.txt",
+      "bytes": 394,
+      "sha256": "037e5a6f7dcf738fe990466e43a668577d842d79af15a993d256b4386629cbb3"
+    },
+    {
+      "path": "Lean包\\Hex30-Lean\\verified\\Lean.log",
+      "bytes": 218,
+      "sha256": "238a2f78b52882769f1cd0f8aa500451c674c9dc91e18be3913cc1809e3ae201"
+    },
+    {
+      "path": "Lean包\\Hex30-Lean\\verified\\Node.log",
+      "bytes": 99,
+      "sha256": "08299321617ccb97f71ebc38eeedb3bf9a2c17c716166b6db58c9ba88df8ab7e"
+    },
+    {
+      "path": "六角格12456最少格数.pdf",
+      "bytes": 174959,
+      "sha256": "99440b12fc5f4ef8a7486aeadcd66abc9d960b6f7cb5e0e25e201bcf0782e455"
+    },
+    {
+      "path": "六角格12456最少格数.tex",
+      "bytes": 9296,
+      "sha256": "45b4b0c12bf07193cb9de4630b4f5d964021312e6d30efc71982a4bdffe723e3"
+    },
+    {
+      "path": "已有证明日志查重\\check.log",
+      "bytes": 218,
+      "sha256": "238a2f78b52882769f1cd0f8aa500451c674c9dc91e18be3913cc1809e3ae201"
+    },
+    {
+      "path": "已有证明日志查重\\check_hex.log",
+      "bytes": 174,
+      "sha256": "fbfce003a3a531bdb9fc15d8d79c09e0c1804bb46c7a9bad7420e75cc504fe8f"
+    },
+    {
+      "path": "已有证明日志查重\\Hex12456.log",
+      "bytes": 94,
+      "sha256": "e94313751cb4f5bac84f46a21d816aaa56d14db9b2a20f93fac1d16bc408db99"
+    },
+    {
+      "path": "排版依赖\\02-Hex\\02-Hex.aux",
+      "bytes": 1951,
+      "sha256": "e00096bbe436124a0f6081fd8d22d01b37572db58c74f71a75d89bf85a76f578"
+    },
+    {
+      "path": "排版依赖\\02-Hex\\02-Hex.log",
+      "bytes": 40229,
+      "sha256": "3277c6239a5b8ce2caaf2acd0166aa7df319602ae3a3490701523fbb7991e3b6"
+    },
+    {
+      "path": "排版依赖\\02-Hex\\02-Hex.out",
+      "bytes": 970,
+      "sha256": "ca890aac5430dbc0ef3aeac17fa835ad3cfab89a68c66755da8454bc278cb002"
+    },
+    {
+      "path": "排版依赖\\02-Hex\\02-Hex.pdf",
+      "bytes": 174959,
+      "sha256": "99440b12fc5f4ef8a7486aeadcd66abc9d960b6f7cb5e0e25e201bcf0782e455"
+    },
+    {
+      "path": "排版依赖\\02-Hex\\02-Hex.png",
+      "bytes": 26633,
+      "sha256": "3fa67b15b66b0dea6a90d5330b554d29182cad6a7c3b678642432a5b729aff75"
+    },
+    {
+      "path": "排版依赖\\02-Hex\\02-Hex.tex",
+      "bytes": 9296,
+      "sha256": "45b4b0c12bf07193cb9de4630b4f5d964021312e6d30efc71982a4bdffe723e3"
+    },
+    {
+      "path": "讲义原文\\02-六角格最小性.md",
+      "bytes": 6569,
+      "sha256": "4b0a6cf9db6aba06fde8236af1c4247483a14beaa50da8c66f883b63c3d79f7d"
+    }
+  ]
+}

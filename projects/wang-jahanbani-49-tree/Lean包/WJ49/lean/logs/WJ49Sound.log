@@ -1,0 +1,6 @@
+'WJ.refutation' depends on axioms: [propext]
+'WJ.eigenUpper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WJ.belowSound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WJ.aboveSound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WJ.sound49' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WJ.root49' depends on axioms: [propext, Classical.choice, Quot.sound]

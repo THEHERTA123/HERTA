@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8"><title>最小缺失因子 · OEIS A193574</title>
+<style>
+body {max-width: 58em; margin: 2em auto; padding: 0 1em; font-family: "Noto Serif CJK SC",serif; color:#182934;line-height:1.6}
+.page {margin:1.5em 0; padding:1.5em; border-top:1px solid #aec7cb}
+h1,h2,h3 {color:#086a65;font-family:"Noto Sans CJK SC",sans-serif}
+h1 {margin: .2em 0; font-size: 2.4em} .sub {font-size:1.3em;margin:.2em 0 .8em}
+.call {padding:.6em 1em;background:#eaf4f3;border-left:3px solid #086a65}
+.eq {text-align:center;font-size:1.1em} .small {font-size:.9em;color:#3b5562}
+pre {background:#edf3f7;padding:10px;font-size:.9em;white-space:pre-wrap} a {color:#14756a}
+</style>
+<section class="page" id="p1">
+<p class="small"><strong>初等数论 · 研究札记</strong></p>
+<h1>最小缺失因子</h1>
+<p class="sub">OEIS A193574 第 (4) 问的证明</p>
+<p>固定整数 <i>n</i> ≥ 2，把 <i>n</i> 的全部正因子相加，记为 σ(<i>n</i>)。定义 <i>a</i>(<i>n</i>) 为 σ(<i>n</i>) 的正因子中<strong>不整除 <i>n</i> 的最小者</strong>。例如，<i>n</i> = 8 时 σ(8) = 15，正因子 1、3、5、15 中第一个不整除 8 的是 3，故 <i>a</i>(8) = 3。</p>
+<div class="call"><p><strong>定理</strong>　对每个整数 <i>n</i> ≥ 2，</p><p class="eq"><i>a</i>(<i>n</i>) &gt; <i>n</i>　⟹　<i>a</i>(<i>n</i>) = σ(<i>n</i>)。</p><p>前件成立时，σ(<i>n</i>) 为素数，且 <i>n</i> 是素数幂。</p></div>
+<h2>01　原题和已知线索</h2>
+<p><a href="https://oeis.org/A193574">OEIS A193574</a> 的索引从 <i>n</i> = 2 开始。<a href="https://raw.githubusercontent.com/oeis/oeisdata/main/seq/A193/A193574.seq">OEIS 数据原件</a>将这条蕴含写在 Hartmut F. W. Hoft 于 2017 年 5 月 5 日留下的第 (4) 条中，并注明已试算至 20,000,000。数据头记载的第 35 版日期是 2017 年 5 月 12 日，不是留言日期。</p>
+<p>同一留言的第 (1) 条已论证 <i>a</i>(<i>n</i>) &gt; <i>n</i> 时 <i>a</i>(<i>n</i>) 是素数。本稿不把它当作新结论；下页从定义重新证明以使论证自足。剩下的问题是：这个大于 <i>n</i> 的素因子，为何必定是<strong>整个</strong> σ(<i>n</i>)？</p>
+<h2>02　证明路线</h2>
+<p>最小性先把 <i>a</i>(<i>n</i>) 压缩成一个素数幂。用约数和的乘法性，可排除指数大于 1。再把 <i>n</i> 拆成互素的素数幂：每块的约数和都不到该块的两倍；只要至少两块，每块的约数和就都小于 <i>n</i>，不可能出现一个超过 <i>n</i> 的素因子。</p>
+<p><strong>满足前件的例子。</strong><i>n</i> = 16 时 σ(16) = 1 + 2 + 4 + 8 + 16 = 31。因为 31 是素数，<i>a</i>(16) = 31 &gt; 16，且恰等于 σ(16)。上面的 <i>n</i> = 8 不满足前件，不是反例。</p>
+</section>
+<section class="page" id="p2">
+<h2>03　完整纸笔证明</h2>
+<p><strong>起点：定义确实有值。</strong><i>n</i> ≥ 2 时，1、<i>n</i> 是两个不同的正因子，所以 σ(<i>n</i>) ≥ <i>n</i> + 1。正整数 σ(<i>n</i>) 整除自身却不整除 <i>n</i>，候选集合非空。令 <i>a</i> = <i>a</i>(<i>n</i>) &gt; <i>n</i>。</p>
+<p><strong>第一步：找出最小的缺失素数幂。</strong>因为 <i>a</i> ∤ <i>n</i>，根据唯一素因数分解，有一个素数 <i>p</i>，使它在 <i>a</i> 里的指数大于它在 <i>n</i> 里的指数 <i>v</i>。于是 <i>p</i><sup><i>v</i>+1</sup> ∣ <i>a</i> ∣ σ(<i>n</i>)，而 <i>p</i><sup><i>v</i>+1</sup> ∤ <i>n</i>。最小性给出 <i>a</i> ≤ <i>p</i><sup><i>v</i>+1</sup>，整除性给出反向不等式，所以 <i>a</i> = <i>p</i><sup><i>v</i>+1</sup>。</p>
+<p><strong>第二步：这个幂只能是一次幂。</strong>写 <i>n</i> = <i>p</i><sup><i>v</i></sup><i>z</i>，其中 <i>p</i> ∤ <i>z</i>，且 <i>n</i> &lt; <i>a</i> 给出 1 ≤ <i>z</i> &lt; <i>p</i>。对于互素的正整数 <i>u,w</i>，<i>uw</i> 的每一个正因子都唯一写成 <i>u</i> 的正因子与 <i>w</i> 的正因子的乘积，因此 σ(<i>uw</i>) = σ(<i>u</i>)σ(<i>w</i>)。这里给出</p>
+<p class="eq">σ(<i>n</i>) = (1 + <i>p</i> + ⋯ + <i>p</i><sup><i>v</i></sup>) σ(<i>z</i>)。</p>
+<p>括号内的数模 <i>p</i> 余 1，故与 <i>p</i><sup><i>v</i>+1</sup> 互素。由 <i>p</i><sup><i>v</i>+1</sup> ∣ σ(<i>n</i>) 得 <i>p</i><sup><i>v</i>+1</sup> ∣ σ(<i>z</i>)。而 <i>z</i> 的正因子至多有 <i>z</i> 个，每个至多为 <i>z</i>。若 <i>v</i> ≥ 1，则</p>
+<p class="eq">0 &lt; σ(<i>z</i>) ≤ <i>z</i>² &lt; <i>p</i>² ≤ <i>p</i><sup><i>v</i>+1</sup>，</p>
+<p>小于 <i>p</i><sup><i>v</i>+1</sup> 的正数不可能被它整除，矛盾。故 <i>v</i> = 0，即 <i>a</i> = <i>p</i> &gt; <i>n</i>。</p>
+<p><strong>第三步：大素因子必来自整个 <i>n</i>。</strong>把 <i>n</i> 写成互素的素数幂之积 <i>n</i> = ∏<sub><i>i</i></sub> <i>q</i><sub><i>i</i></sub><sup><i>j</i><sub><i>i</i></sub></sup>。乘法性给出 σ(<i>n</i>) 等于各块约数和的乘积。因为 <i>p</i> ∣ σ(<i>n</i>) 且 <i>p</i> 为素数，存在一块 <i>t</i> = <i>q</i><sup><i>j</i></sup> 使 <i>p</i> ∣ σ(<i>t</i>)。对每个这样的 <i>t</i>，</p>
+<p class="eq">σ(<i>t</i>) = <i>t</i>(1 + <i>q</i><sup>−1</sup> + ⋯ + <i>q</i><sup>−<i>j</i></sup>) ≤ <i>t</i>(2 − 2<sup>−<i>j</i></sup>) &lt; 2<i>t</i>。</p>
+<p>若 <i>t</i> ≠ <i>n</i>，则 <i>n/t</i> 是至少为 2 的整数，故 <i>p</i> ≤ σ(<i>t</i>) &lt; 2<i>t</i> ≤ <i>n</i>，与 <i>p</i> &gt; <i>n</i> 矛盾。因此 <i>t</i> = <i>n</i>。最后，σ(<i>n</i>) 是 <i>p</i> 的正倍数且小于 2<i>n</i> &lt; 2<i>p</i>，只能等于 <i>p</i> = <i>a</i>(<i>n</i>)。证毕。</p>
+<p><strong>反向也成立。</strong>若 σ(<i>n</i>) 为素数，则其正因子只有 1 和 σ(<i>n</i>)；前者整除 <i>n</i>，后者大于 <i>n</i>。所以对 <i>n</i> ≥ 2，<i>a</i>(<i>n</i>) &gt; <i>n</i>、<i>a</i>(<i>n</i>) = σ(<i>n</i>) 与 σ(<i>n</i>) 为素数三者等价。</p>
+</section>
+<section class="page" id="p3">
+<h2>04　Lean 对照与独立复验</h2>
+<p><code>Hoft.candidate_exists</code> 证明候选存在；<code>Hoft.term_a</code> 把 <code>Nat.find</code> 与原最小项对应；<code>Hoft.hoft_four</code> 直接证明全称蕴含。独审另以正因子集合求和，<code>HoftAudit.original_term</code> 显式核对正性与最小性，<code>HoftAudit.fourth_oeis</code> 在独立定义下证明同一蕴含。</p>
+<p>非作者在空目录从源码重编，未导入作者生成的 <code>Hoft.olean</code>。使用 <a href="https://github.com/leanprover/lean4/releases/tag/v4.37.1">Lean 4.37.1</a> 与 <a href="https://github.com/leanprover-community/mathlib4/releases/tag/v4.37.1">Mathlib v4.37.1</a>，配置固定依赖路径后，以下命令均退出 0：</p>
+<pre>lean -j1 -o Hoft.olean Hoft.lean
+lean -j1 IdentityAudit.lean</pre>
+<p>两份源码各两项 <code>#print axioms</code> 都只列 <code>propext</code>、<code>Classical.choice</code>、<code>Quot.sound</code>。未用占位证明、自设公理或 <code>native_decide</code>。原冻结件 <code>Hoft.lean</code> 127 行、5,047 字节；独审确认 SHA-256：</p>
+<pre>02ce96363725610c9e96bb98887f0fcd3ca34e92e090ae9fe301566b411db38d</pre>
+<p><strong>可移植复验。</strong>使用附带 <code>lakefile.toml</code> 与 <code>lean-toolchain</code> 的源码包，首次构建先运行 <code>lake update</code>。以下命令在包目录运行：</p>
+<pre>lake exe cache get Mathlib.NumberTheory.ArithmeticFunction.Misc
+lake exe cache get Mathlib.Algebra.BigOperators.Associated
+lake exe cache get Mathlib.Tactic.Push
+lake build Hoft
+lake env lean IdentityAudit.lean</pre>
+<h2>05　研究记录与范围</h2>
+<p>本轮在 A308662 猜想 2 未能闭合后转向 A193574。证明从“最小的缺失素数幂”切入，再由素数幂约数和的严格上界封口。独审核对 <i>n</i> = 2 至 80 的 79 项与 OEIS 数据一致；这个测试只校验定义口径，全体 <i>n</i> ≥ 2 的证明由上文及内核提供。</p>
+<p>本札记只解决 A193574 第 (4) 问，不推断满足前件的 <i>n</i> 有无穷多个，也不回答 A308662 猜想 2。独立检索未找到第 (4) 问的既有证明，不作首创声明。</p>
+</section>
+</html>

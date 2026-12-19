@@ -1,0 +1,9 @@
+Hoft.lean: OK
+Lean (version 4.37.1, x86_64-unknown-linux-gnu, commit 6be762c4573d467cf3159beda61a8e74cc269a36, Release)
+LEAN_PATH=/workspace/scratch/da5cbd61fdf9/TD974B0-R3/A3/clean:/workspace/scratch/da5cbd61fdf9/TD974B0-R3/A1/deps/mathlib4-4.37.1/.lake/build/lib/lean:/workspace/scratch/da5cbd61fdf9/TD974B0-R3/A1/deps/mathlib4-4.37.1/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/workspace/scratch/da5cbd61fdf9/TD974B0-R3/A1/deps/mathlib4-4.37.1/.lake/packages/Qq/.lake/build/lib/lean:/workspace/scratch/da5cbd61fdf9/TD974B0-R3/A1/deps/mathlib4-4.37.1/.lake/packages/aesop/.lake/build/lib/lean:/workspace/scratch/da5cbd61fdf9/TD974B0-R3/A1/deps/mathlib4-4.37.1/.lake/packages/batteries/.lake/build/lib/lean:/workspace/scratch/da5cbd61fdf9/TD974B0-R3/A1/deps/mathlib4-4.37.1/.lake/packages/importGraph/.lake/build/lib/lean:/workspace/scratch/da5cbd61fdf9/TD974B0-R3/A1/deps/mathlib4-4.37.1/.lake/packages/plausible/.lake/build/lib/lean:/workspace/scratch/da5cbd61fdf9/TD974B0-R3/A1/deps/mathlib4-4.37.1/.lake/packages/proofwidgets/.lake/build/lib/lean
+'Hoft.term_a' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hoft.hoft_four' depends on axioms: [propext, Classical.choice, Quot.sound]
+Hoft.lean exit=0
+'HoftAudit.original_term' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HoftAudit.fourth_oeis' depends on axioms: [propext, Classical.choice, Quot.sound]
+IdentityAudit.lean exit=0
