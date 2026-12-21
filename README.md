@@ -19,8 +19,17 @@ The problem branches use the format `中文题名-english-name` so they are sear
 | Hexagonal grid 12456 minimum | [`projects/hex-grid-12456`](projects/hex-grid-12456) | [`PDF`](pdf/六角格12456最少格数.pdf) |
 | Sun conjecture 2, smallest counterexample | [`projects/sun-conjecture-2`](projects/sun-conjecture-2) | [`PDF`](pdf/孙猜想2最小反例.pdf) |
 | Domination and matching in triangle-free graphs | [`triangle-free-domination-lean`](triangle-free-domination-lean) | [`PDF`](pdf/无三角图支配数不等式.pdf) |
+| Erdős–Straus modulator and Lean tools | [`projects/erdos-straus-modulator-tools-lean`](projects/erdos-straus-modulator-tools-lean) | No PDF |
 
 The Chinese problem catalog is available in [`catalog/中文题目清单.md`](catalog/中文题目清单.md) and [`catalog/中文题目清单.json`](catalog/中文题目清单.json).
+
+## Erdős–Straus project status
+
+The new Erdős–Straus package formalizes conditional certificates, finite searches, factor-allocation classifications, and fixed-template obstruction theorems. It does not prove the Erdős–Straus conjecture and it does not provide a counterexample.
+
+The unresolved universal step is the existence of suitable adaptive parameters for every prime `p ≡ 1 mod 24`. The package records zero-miss finite searches and a density-one intermediate route, while explicitly keeping those results separate from an all-primes proof. The project summary is available in [`projects/erdos-straus-modulator-tools-lean/PROJECT_SUMMARY.md`](projects/erdos-straus-modulator-tools-lean/PROJECT_SUMMARY.md).
+
+The project uses Lean 4.37.1, Mathlib, Python 3 search scripts, PowerShell, independent finite checks, and SHA-256 manifests.
 
 ## Verification and reproducibility
 

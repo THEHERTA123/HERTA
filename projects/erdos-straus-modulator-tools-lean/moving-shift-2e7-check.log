@@ -1,0 +1,23 @@
+LOCAL
+command=python moving_shift_search.py --bound 20000000 --q-bound 107
+exit_code=0
+bound=20000000
+q_bound=107
+checked_primes=158595
+misses=[]
+selected_witnesses=[(3830401, (107, 957627, (957627, 25675951644002, 34327097442))), (5101441, (19, 1275365, (1275365, 343184138952, 156148783223160))), (8803369, (107, 2200869, (2200869, 181085300330, 3293760527702370)))]
+elapsed_seconds=166.163
+
+DOT
+command=python moving_shift_search.py --bound 20000000 --q-bound 107
+exit_code=0
+bound=20000000
+q_bound=107
+checked_primes=158595
+misses=[]
+selected_witnesses=[(3830401, (107, 957627, (957627, 25675951644002, 34327097442))), (5101441, (19, 1275365, (1275365, 343184138952, 156148783223160))), (8803369, (107, 2200869, (2200869, 181085300330, 3293760527702370)))]
+elapsed_seconds=165.362
+
+Comparison
+structural_output_match=True
+result_match=True

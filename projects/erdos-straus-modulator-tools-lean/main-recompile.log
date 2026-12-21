@@ -1,0 +1,7 @@
+ErdosStrausTools.lean:1:0: error: unknown module prefix 'ImportGraph'
+
+No directory 'ImportGraph' or file 'ImportGraph.olean' in the search path entries:
+D:\数学证明\open-problems\batch2\A193574\.lake\packages\mathlib\.lake\build\lib\lean
+D:\数学证明\open-problems\batch2\A193574\.lake\packages\batteries\.lake\build\lib\lean
+D:\数学证明\open-problems\batch2\A193574\.lake\packages\Qq\.lake\build\lib\lean
+d:\数学证明\lean-4.37.1-windows\lib\lean

@@ -1,0 +1,17 @@
+
+LOCAL
+command=python affine_t_fast_search.py --a-max 100 --B-max 400
+exit_code=0
+searched_a=0..100,B=1..400
+candidate_pairs_checked=363600
+hits=0
+
+DOT
+command=python affine_t_fast_search.py --a-max 100 --B-max 400
+exit_code=0
+searched_a=0..100,B=1..400
+candidate_pairs_checked=363600
+hits=0
+
+Comparison
+result_match=True

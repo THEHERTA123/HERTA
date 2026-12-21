@@ -1,0 +1,167 @@
+D:\数学证明\open-problems\erdos-straus-tools\ErdosStrausTools.lean:29:37: warning: Variable name `hr` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hr
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+D:\数学证明\open-problems\erdos-straus-tools\ErdosStrausTools.lean:44:31: warning: Variable name `hy` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hy
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+D:\数学证明\open-problems\erdos-straus-tools\ErdosStrausTools.lean:44:44: warning: Variable name `hz` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hz
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+D:\数学证明\open-problems\erdos-straus-tools\ErdosStrausTools.lean:97:44: warning: Variable name `hspos` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hspos
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+D:\数学证明\open-problems\erdos-straus-tools\ErdosStrausTools.lean:122:31: warning: Variable name `hc` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hc
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+D:\数学证明\open-problems\erdos-straus-tools\ErdosStrausTools.lean:136:24: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+D:\数学证明\open-problems\erdos-straus-tools\ErdosStrausTools.lean:136:24: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+D:\数学证明\open-problems\erdos-straus-tools\ErdosStrausTools.lean:153:24: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+D:\数学证明\open-problems\erdos-straus-tools\ErdosStrausTools.lean:153:24: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+D:\数学证明\open-problems\erdos-straus-tools\ErdosStrausTools.lean:218:13: warning: `simp` already closes the goal
+
+Hint: Use `simp` instead of `simpa`:
+  [apply] simp
+
+Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
+D:\数学证明\open-problems\erdos-straus-tools\ErdosStrausTools.lean:235:31: warning: Variable name `hc` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hc
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+D:\数学证明\open-problems\erdos-straus-tools\ErdosStrausTools.lean:363:5: warning: Variable name `ha` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _ha
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+D:\数学证明\open-problems\erdos-straus-tools\ErdosStrausTools.lean:413:28: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+D:\数学证明\open-problems\erdos-straus-tools\ErdosStrausTools.lean:413:24: warning: Unused tactic linter: `<;>` can be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+D:\数学证明\open-problems\erdos-straus-tools\ErdosStrausTools.lean:413:28: warning: Unused tactic linter: `norm_num [Nat.cast_mul, Nat.cast_add]` is never executed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+D:\数学证明\open-problems\erdos-straus-tools\ErdosStrausTools.lean:421:31: warning: Variable name `hy` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hy
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+D:\数学证明\open-problems\erdos-straus-tools\ErdosStrausTools.lean:421:44: warning: Variable name `hz` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hz
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+D:\数学证明\open-problems\erdos-straus-tools\ErdosStrausTools.lean:467:31: warning: Variable name `hy` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hy
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+D:\数学证明\open-problems\erdos-straus-tools\ErdosStrausTools.lean:467:44: warning: Variable name `hz` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hz
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+D:\数学证明\open-problems\erdos-straus-tools\ErdosStrausTools.lean:525:18: warning: Variable name `hK` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hK
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+D:\数学证明\open-problems\erdos-straus-tools\ErdosStrausTools.lean:580:18: warning: Variable name `hq` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hq
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+D:\数学证明\open-problems\erdos-straus-tools\ErdosStrausTools.lean:580:31: warning: Variable name `hK` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hK
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+D:\数学证明\open-problems\erdos-straus-tools\ErdosStrausTools.lean:603:18: warning: Variable name `hq` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hq
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+D:\数学证明\open-problems\erdos-straus-tools\ErdosStrausTools.lean:648:28: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+D:\数学证明\open-problems\erdos-straus-tools\ErdosStrausTools.lean:648:24: warning: Unused tactic linter: `<;>` can be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+D:\数学证明\open-problems\erdos-straus-tools\ErdosStrausTools.lean:648:28: warning: Unused tactic linter: `norm_num [Nat.cast_mul, Nat.cast_add]` is never executed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+D:\数学证明\open-problems\erdos-straus-tools\ErdosStrausTools.lean:672:28: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+D:\数学证明\open-problems\erdos-straus-tools\ErdosStrausTools.lean:672:24: warning: Unused tactic linter: `<;>` can be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+D:\数学证明\open-problems\erdos-straus-tools\ErdosStrausTools.lean:672:28: warning: Unused tactic linter: `norm_num [Nat.cast_mul, Nat.cast_add]` is never executed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+'ErdosStrausTools.factor_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ErdosStrausTools.exponent_box_saturation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ErdosStrausTools.center_transport' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ErdosStrausTools.modulator_certificate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ErdosStrausTools.pplus4_factor_certificate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ErdosStrausTools.complementary_factor_certificate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ErdosStrausTools.modulator_certificate_nat' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ErdosStrausTools.modulator_witness_iff' does not depend on any axioms
+'ErdosStrausTools.modulator_dual_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ErdosStrausTools.subgroup_product_obstruction' depends on axioms: [propext]
+'ErdosStrausTools.dual_modulator_certificate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ErdosStrausTools.fixed_modulator_obstruction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ErdosStrausTools.linear_family_certificate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ErdosStrausTools.moving_shift_certificate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ErdosStrausTools.moving_shift_certificate_nat' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ErdosStrausTools.moving_shift_one_factor_certificate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ErdosStrausTools.moving_shift_one_factor_certificate_nat' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ErdosStrausTools.moving_shift_k2_factor_certificate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ErdosStrausTools.moving_shift_k2_factor_certificate_nat' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ErdosStrausTools.moving_shift_p_factor_k2_certificate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ErdosStrausTools.moving_shift_p_factor_k2_certificate_nat' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ErdosStrausTools.fixed_q_allocation_A_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ErdosStrausTools.fixed_q_allocation_B_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ErdosStrausTools.fixed_template_residue_obstruction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ErdosStrausTools.ed2_certificate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ErdosStrausTools.fixed_shift_divisor_certificate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ErdosStrausTools.fixed_shift_twisted_divisor_certificate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ErdosStrausTools.fixed_shift_divisor_certificate_nat' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ErdosStrausTools.fixed_shift_twisted_divisor_certificate_nat' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ErdosStrausTools.diagonal_box_gap_example' depends on axioms: [propext, Classical.choice, Quot.sound]

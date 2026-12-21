@@ -1,0 +1,14 @@
+LOCAL
+command=python affine_monomial_search.py --c-max 100 --d-max 400
+exit_code=0
+searched_c=0..100,d=0..400
+hits=0
+
+DOT
+command=python affine_monomial_search.py --c-max 100 --d-max 400
+exit_code=0
+searched_c=0..100,d=0..400
+hits=0
+
+Comparison
+result_match=True

@@ -1,0 +1,6 @@
+bound=20000000
+q_bound=107
+checked_primes=158595
+misses=[]
+branch_counts=[('K2', 742), ('general-p', 114613), ('twisted', 38560), ('untwisted', 4680)]
+elapsed_seconds=39.873

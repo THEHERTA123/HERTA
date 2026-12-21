@@ -1,0 +1,23 @@
+LOCAL
+command=python dual_one_factor_search.py --bound 100000000 --q-bound 107
+exit_code=0
+bound=100000000
+q_bound=107
+checked_primes=719781
+misses=[]
+branch_counts=[('K2',2824),('general-p',529856),('twisted',166110),('untwisted',20991)]
+elapsed_seconds=211.045
+
+DOT
+command=python dual_one_factor_search.py --bound 100000000 --q-bound 107
+exit_code=0
+bound=100000000
+q_bound=107
+checked_primes=719781
+misses=[]
+branch_counts=[('K2',2824),('general-p',529856),('twisted',166110),('untwisted',20991)]
+elapsed_seconds=209.487
+
+Comparison
+structural_output_match=True
+result_match=True

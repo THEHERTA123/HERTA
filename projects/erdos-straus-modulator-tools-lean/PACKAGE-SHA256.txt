@@ -1,0 +1,12 @@
+Lean source SHA256: 0F92A138487504FD60A8C245038CBFF9453A6BD590D9436D84F54BFA58E74506
+Package SHA256: reported externally because embedding it would make the archive self-referential
+Local Lean compile: exit 0
+Dot Lean compile: exit 0
+Moving-shift search p<=2e7, q<=107: 158595 primes, 0 misses on both sides
+Affine monomial search: hits=0 on both sides
+
+
+
+
+
+
